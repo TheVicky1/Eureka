@@ -1,0 +1,255 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+# Cancel older runs on the same PR, but never cancel pushes to main
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1. Validate YAML & repository hygiene (always runs)
+  # ---------------------------------------------------------------------------
+  repo-hygiene:
+    name: Repo & Workflow Hygiene
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python for YAML validation
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate all YAML files
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 - <<'EOF'
+          import pathlib, sys, yaml
+
+          errors = 0
+          for path in sorted(pathlib.Path(".").rglob("*.y*ml")):
+              if ".git" in path.parts:
+                  continue
+              try:
+                  with path.open("r", encoding="utf-8") as f:
+                      list(yaml.safe_load_all(f))
+                  print(f"OK: {path}")
+              except Exception as exc:
+                  print(f"ERROR: {path}: {exc}", file=sys.stderr)
+                  errors += 1
+
+          if errors:
+              sys.exit(1)
+          EOF
+
+      - name: Check for merge conflict markers
+        run: |
+          if git grep -nE '^(<{7} |={7}$|>{7} )' -- ':!.github/workflows/ci.yml' ':!.github/workflows/pr-checks.yml'; then
+            echo "::error::Merge conflict markers detected in repository."
+            exit 1
+          fi
+
+  # ---------------------------------------------------------------------------
+  # 2. Detect active tech stack(s) so CI works cleanly from day 1
+  # ---------------------------------------------------------------------------
+  detect-stack:
+    name: Detect Tech Stack
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      has_node: ${{ steps.detect.outputs.has_node }}
+      has_python: ${{ steps.detect.outputs.has_python }}
+      has_go: ${{ steps.detect.outputs.has_go }}
+      has_docker: ${{ steps.detect.outputs.has_docker }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect project files
+        id: detect
+        run: |
+          has_file() { [ -f "$1" ] && echo "true" || echo "false"; }
+
+          echo "has_node=$(has_file package.json)" >> "$GITHUB_OUTPUT"
+          if [ -f pyproject.toml ] || [ -f requirements.txt ]; then
+            echo "has_python=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_python=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "has_go=$(has_file go.mod)" >> "$GITHUB_OUTPUT"
+          echo "has_docker=$(has_file Dockerfile)" >> "$GITHUB_OUTPUT"
+
+  # ---------------------------------------------------------------------------
+  # 3. Stack-specific CI jobs (auto-activate when stack files are added)
+  # ---------------------------------------------------------------------------
+  node-ci:
+    name: Node.js CI
+    needs: detect-stack
+    if: needs.detect-stack.outputs.has_node == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Run lint (if defined)
+        run: npm run lint --if-present
+
+      - name: Run typecheck (if defined)
+        run: npm run typecheck --if-present
+
+      - name: Run tests (if defined)
+        run: npm test --if-present
+
+      - name: Run build (if defined)
+        run: npm run build --if-present
+
+  python-ci:
+    name: Python CI
+    needs: detect-stack
+    if: needs.detect-stack.outputs.has_python == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          elif [ -f pyproject.toml ]; then
+            pip install -e ".[dev]" || pip install -e .
+          fi
+          pip install ruff pytest
+
+      - name: Lint & format check (Ruff)
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Run tests (Pytest)
+        run: |
+          if find . -maxdepth 3 \( -name "test_*.py" -o -name "*_test.py" \) | grep -q .; then
+            pytest
+          else
+            echo "No test files found yet — skipping pytest."
+          fi
+
+  go-ci:
+    name: Go CI
+    needs: detect-stack
+    if: needs.detect-stack.outputs.has_go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: "go.mod"
+          cache: true
+
+      - name: Vet & Test
+        run: |
+          go vet ./...
+          go test -race -cover ./...
+
+      - name: Build
+        run: go build ./...
+
+  docker-check:
+    name: Docker Build Check
+    needs: detect-stack
+    if: needs.detect-stack.outputs.has_docker == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build image (no push)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ---------------------------------------------------------------------------
+  # 4. Single Required Status Check Gate for Branch Rulesets
+  # ---------------------------------------------------------------------------
+  ci-gate:
+    name: CI Gate
+    needs:
+      - repo-hygiene
+      - detect-stack
+      - node-ci
+      - python-ci
+      - go-ci
+      - docker-check
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify all required jobs succeeded
+        env:
+          HYGIENE_RESULT: ${{ needs.repo-hygiene.result }}
+          DETECT_RESULT: ${{ needs.detect-stack.result }}
+          NODE_RESULT: ${{ needs.node-ci.result }}
+          PYTHON_RESULT: ${{ needs.python-ci.result }}
+          GO_RESULT: ${{ needs.go-ci.result }}
+          DOCKER_RESULT: ${{ needs.docker-check.result }}
+        run: |
+          for job_result in \
+            "$HYGIENE_RESULT" \
+            "$DETECT_RESULT" \
+            "$NODE_RESULT" \
+            "$PYTHON_RESULT" \
+            "$GO_RESULT" \
+            "$DOCKER_RESULT"; do
+            if [ "$job_result" != "success" ] && [ "$job_result" != "skipped" ]; then
+              echo "::error::One or more CI jobs failed or were cancelled."
+              exit 1
+            fi
+          done
+          echo "All active CI checks passed!"

@@ -1,0 +1,89 @@
+name: PR Checks
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - synchronize
+      - reopened
+      - ready_for_review
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  semantic-pr-title:
+    name: Conventional PR Title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate PR title follows Conventional Commits
+        uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            docs
+            style
+            refactor
+            perf
+            test
+            build
+            ci
+            chore
+            revert
+          requireScope: false
+          disallowScopes: |
+            WIP
+            wip
+
+  pr-hygiene:
+    name: PR Size & Hygiene
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check PR diff size
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          ADDITIONS: ${{ github.event.pull_request.additions }}
+          DELETIONS: ${{ github.event.pull_request.deletions }}
+        run: |
+          TOTAL=$((ADDITIONS + DELETIONS))
+          echo "PR changes: +${ADDITIONS} / -${DELETIONS} (total: ${TOTAL} lines)"
+          if [ "$TOTAL" -gt 1000 ]; then
+            echo "::warning::Large PR (${TOTAL} lines). Consider splitting into smaller PRs for easier peer review."
+          fi
+
+      - name: Check for leftover debug/conflict markers in changed files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          CHANGED_FILES=$(git diff --name-only --diff-filter=ACMRT "$BASE_SHA" "$HEAD_SHA")
+          if [ -z "$CHANGED_FILES" ]; then
+            echo "No added or modified files to inspect."
+            exit 0
+          fi
+
+          # Ignore workflow files themselves so regex patterns don't self-match
+          FILTERED_FILES=$(echo "$CHANGED_FILES" | grep -vE '^\.github/workflows/' || true)
+          if [ -n "$FILTERED_FILES" ]; then
+            if echo "$FILTERED_FILES" | xargs -r grep -nE '^(<{7} |={7}$|>{7} )'; then
+              echo "::error::Unresolved merge conflict markers found in PR."
+              exit 1
+            fi
+          fi

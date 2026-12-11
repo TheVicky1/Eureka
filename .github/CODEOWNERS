@@ -1,0 +1,8 @@
+# Code Owners for Eureka
+# Add your 2 teammates' GitHub usernames (e.g., @friend1 @friend2) once they join the repo.
+
+# Default owner for everything in the repository
+* @TheVicky1
+
+# CI/CD workflows and repository configuration
+/.github/ @TheVicky1
