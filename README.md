@@ -4,7 +4,7 @@
 
 <img src="./public/brand/eureka-banner.png" alt="Eureka Banner" width="520" />
 
-# EUREKA
+#
 
 **Built for Precision. Engineered for Speed.**  
 *Collaborative software project with automated CI/CD, security scanning, and strict branch governance.*
