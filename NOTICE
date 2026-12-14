@@ -1,0 +1,16 @@
+Eureka
+Copyright (c) 2026 the Eureka team (TheVicky1, OfficialAbhinavSingh,
+CodedStars-hub, Viscous106)
+
+This product is a modified version of OpenMAIC
+(https://github.com/THU-MAIC/OpenMAIC), version 1.6.1, commit
+0ec55e460d43a5d01d46735962ba140c31c108e2.
+Copyright (c) 2026 THU-MAIC. Licensed under the MIT License; the full text
+is in the LICENSE file.
+
+Changes from upstream are recorded in the git history after the import
+commit. See UPSTREAM.md for what was left out of the import.
+
+Third-party packages vendored under packages/ keep their own licenses:
+mathml2omml (LGPL-3.0, packages/mathml2omml/LICENSE) and pptxgenjs (MIT, see
+packages/pptxgenjs/package.json).

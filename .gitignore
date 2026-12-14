@@ -74,8 +74,7 @@ next-env.d.ts
 /data
 /logs
 
-# docs
-/docs
+# docs/ holds team docs and is tracked (upstream ignored it)
 # Eval results
 eval/whiteboard-shapes/results/
 eval/whiteboard-layout/results/
