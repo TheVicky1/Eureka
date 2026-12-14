@@ -32,11 +32,11 @@ Eureka is built on [OpenMAIC](https://github.com/THU-MAIC/OpenMAIC) v1.6.1 (MIT)
 | 1 | One-click lesson generation from your notes | @OfficialAbhinavSingh | [#16](https://github.com/TheVicky1/Eureka/issues/16) |
 | 2 | Multi-agent classroom (Teacher, Questioner, Challenger) | @OfficialAbhinavSingh | [#17](https://github.com/TheVicky1/Eureka/issues/17) |
 | 3 | Whiteboard plus voice | @Viscous106 | [#26](https://github.com/TheVicky1/Eureka/issues/26), [#27](https://github.com/TheVicky1/Eureka/issues/27) |
-| 4 | Deep Interactive Mode | @Viscous106 | [#28](https://github.com/TheVicky1/Eureka/issues/28) |
+| 4 | Deep Interactive Mode | @CodedStars-hub | [#28](https://github.com/TheVicky1/Eureka/issues/28) |
 | 5 | Project-Based Learning v3 | @Viscous106 | [#29](https://github.com/TheVicky1/Eureka/issues/29) |
 | 6 | Quizzes with AI grading | @OfficialAbhinavSingh | [#18](https://github.com/TheVicky1/Eureka/issues/18) |
 | 7 | Agent workbench | @CodedStars-hub | [#25](https://github.com/TheVicky1/Eureka/issues/25) |
-| 8 | 26 built-in teaching skills | @OfficialAbhinavSingh | [#19](https://github.com/TheVicky1/Eureka/issues/19) |
+| 8 | 26 built-in teaching skills | @CodedStars-hub | [#19](https://github.com/TheVicky1/Eureka/issues/19) |
 | 9 | Exports in every format | @Viscous106 | [#30](https://github.com/TheVicky1/Eureka/issues/30) |
 | 10 | Provider-neutral models | @TheVicky1 | [#13](https://github.com/TheVicky1/Eureka/issues/13) |
 | 11 | Chat-app integration (OpenClaw, Slack, Telegram) | @TheVicky1 | [#15](https://github.com/TheVicky1/Eureka/issues/15) |
@@ -157,9 +157,9 @@ Where each target feature lives in the code is in [docs/CODEBASE.md](docs/CODEBA
 | Person | Area | Issues |
 | :--- | :--- | :--- |
 | Vicky Patel (@TheVicky1) | Platform: CI, deploy, providers, chat apps | #11 to #15 |
-| Abhinav Singh (@OfficialAbhinavSingh) | Learning engine: generation, agents, quizzes, teaching skills, demo | #16 to #20 |
-| Harshita Gupta (@CodedStars-hub) | Frontend: landing page, brand, upload flow, classroom UI, workbench | #21 to #25 |
-| @Viscous106 | Media and interactive: voice, whiteboard, deep interactive, PBL, exports | #26 to #30 |
+| Abhinav Singh (@OfficialAbhinavSingh) | Learning engine: generation, agents, quizzes, demo | #16, #17, #18, #20 |
+| Harshita Gupta (@CodedStars-hub) | Frontend: landing page, brand, upload flow, classroom UI, workbench, teaching skills, Deep Interactive Mode | #19, #21 to #25, #28 |
+| @Viscous106 | Media: voice, whiteboard, PBL, exports | #26, #27, #29, #30 |
 
 Ownership by folder is in [.github/CODEOWNERS](.github/CODEOWNERS) and [docs/TEAM.md](docs/TEAM.md).
 
