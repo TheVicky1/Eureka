@@ -138,10 +138,10 @@ export function VolumeControl({
               'rounded-full bg-gray-200 dark:bg-gray-600',
               side === 'top' ? 'h-16 w-1 [writing-mode:vertical-lr] [direction:rtl]' : 'h-1 w-20',
               '[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3',
-              '[&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-violet-500 [&::-webkit-slider-thumb]:dark:bg-violet-400',
+              '[&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-brand-500 [&::-webkit-slider-thumb]:dark:bg-brand-400',
               '[&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:cursor-pointer',
               '[&::-moz-range-thumb]:w-3 [&::-moz-range-thumb]:h-3',
-              '[&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-violet-500 [&::-moz-range-thumb]:border-0',
+              '[&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-brand-500 [&::-moz-range-thumb]:border-0',
             )}
           />
         </div>

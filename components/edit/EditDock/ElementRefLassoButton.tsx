@@ -134,7 +134,7 @@ export function ElementRefLassoButton({ sceneId }: { readonly sceneId: string })
         className={cn(
           DOCK_BAR_ACTION,
           'w-6',
-          armed && 'bg-violet-500 text-white hover:bg-violet-600 hover:text-white dark:text-white',
+          armed && 'bg-brand-500 text-white hover:bg-brand-600 hover:text-white dark:text-white',
         )}
       >
         <Lasso className="size-3.5" />
@@ -144,7 +144,7 @@ export function ElementRefLassoButton({ sceneId }: { readonly sceneId: string })
             title={t('edit.elementRef.counts', { count: refs.length, max: MAX_ELEMENT_REFS })}
             className={cn(
               'absolute -right-0.5 -top-0.5 grid size-3 place-items-center rounded-full font-mono text-[8px] font-semibold leading-none tabular-nums',
-              armed ? 'bg-white text-violet-600' : 'bg-primary text-primary-foreground',
+              armed ? 'bg-white text-brand-600' : 'bg-primary text-primary-foreground',
             )}
           >
             {refs.length}

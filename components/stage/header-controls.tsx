@@ -213,7 +213,7 @@ export function HeaderControls({
             className={cn(
               'inline-flex shrink-0 items-center justify-center rounded-lg border shadow-sm transition-colors',
               'bg-white/80 dark:bg-gray-800/70 border-gray-200/70 dark:border-gray-700/60',
-              'text-blue-600 dark:text-blue-300 hover:border-blue-300 dark:hover:border-blue-500/50',
+              'text-brand-600 dark:text-brand-300 hover:border-brand-300 dark:hover:border-brand-500/50',
               compact ? 'size-8' : 'size-9',
             )}
           >
@@ -476,7 +476,7 @@ export function HeaderControls({
                 className={cn(
                   'cursor-pointer gap-2',
                   theme === 'light' &&
-                    'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400',
+                    'bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400',
                 )}
               >
                 <Sun className="w-4 h-4" />
@@ -487,7 +487,7 @@ export function HeaderControls({
                 className={cn(
                   'cursor-pointer gap-2',
                   theme === 'dark' &&
-                    'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400',
+                    'bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400',
                 )}
               >
                 <Moon className="w-4 h-4" />
@@ -498,7 +498,7 @@ export function HeaderControls({
                 className={cn(
                   'cursor-pointer gap-2',
                   theme === 'system' &&
-                    'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400',
+                    'bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400',
                 )}
               >
                 <Monitor className="w-4 h-4" />
@@ -534,8 +534,8 @@ export function HeaderControls({
           aria-label={t('stage.makeOwnCourse')}
           className={cn(
             'inline-flex shrink-0 items-center gap-1.5 rounded-lg border text-[13px] font-medium transition-colors',
-            'border-blue-300/70 dark:border-blue-500/40 text-blue-600 dark:text-blue-300',
-            'hover:bg-blue-50 dark:hover:bg-blue-500/10 hover:border-blue-400 dark:hover:border-blue-400/70',
+            'border-brand-300/70 dark:border-brand-500/40 text-brand-600 dark:text-brand-300',
+            'hover:bg-brand-50 dark:hover:bg-brand-500/10 hover:border-brand-400 dark:hover:border-brand-400/70',
             compact ? 'h-8 px-2 sm:px-2.5' : 'h-9 px-2 sm:px-3',
           )}
         >
@@ -552,11 +552,11 @@ export function HeaderControls({
             'bg-white/60 dark:bg-gray-800/60 backdrop-blur-md',
             compact ? 'h-8 px-2.5' : 'h-9 px-3',
             editChecked
-              ? 'border-blue-500/60 dark:border-blue-400/60'
+              ? 'border-brand-500/60 dark:border-brand-400/60'
               : 'border-gray-100/50 dark:border-gray-700/50',
             editDisabled
               ? 'opacity-60 cursor-not-allowed'
-              : 'cursor-pointer hover:border-blue-400/60 dark:hover:border-blue-500/50',
+              : 'cursor-pointer hover:border-brand-400/60 dark:hover:border-brand-500/50',
           )}
           // When disabled (e.g. the course-complete placeholder), explain why
           // on hover and point the user to a real scene instead of a bare
@@ -572,7 +572,9 @@ export function HeaderControls({
           <span
             className={cn(
               'text-[11px] font-bold uppercase tracking-[0.14em] tabular-nums select-none transition-colors duration-200',
-              editChecked ? 'text-blue-600 dark:text-blue-300' : 'text-gray-500 dark:text-gray-400',
+              editChecked
+                ? 'text-brand-600 dark:text-brand-300'
+                : 'text-gray-500 dark:text-gray-400',
             )}
           >
             {t('stage.editToggle')}
@@ -582,7 +584,7 @@ export function HeaderControls({
             onCheckedChange={onToggleEditMode}
             disabled={editDisabled}
             aria-label={editChecked ? t('stage.doneEditing') : t('stage.editCourse')}
-            className="data-[state=checked]:bg-blue-600 dark:data-[state=checked]:bg-blue-500"
+            className="data-[state=checked]:bg-brand-600 dark:data-[state=checked]:bg-brand-500"
           />
         </label>
       )}

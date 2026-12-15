@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import { AdaptiveProvider } from '@/lib/adaptive/adaptive-provider';
 import { identifyRequestDevice } from '@/lib/adaptive/request-device';
 import { cookies, headers } from 'next/headers';
-import { Geist, Geist_Mono, Gelasio } from 'next/font/google';
+import { GeistSans } from 'geist/font/sans';
+import { GeistMono } from 'geist/font/mono';
+import localFont from 'next/font/local';
 import { DEFAULT_BRAND } from '@/lib/brand/brand-config';
 import './globals.css';
 import '@openmaic/renderer/fonts.css';
@@ -26,17 +28,13 @@ import '@fontsource-variable/inter';
 // on every page: a slide renders its picked font outside the editor too.
 import './slide-fonts';
 
-const geist = Geist({ subsets: ['latin'], variable: '--font-geist-sans', display: 'swap' });
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-geist-mono',
-  display: 'swap',
-});
-const gelasio = Gelasio({
-  subsets: ['latin'],
+const gelasio = localFont({
+  src: '../public/fonts/gelasio/Gelasio-Variable.ttf',
   variable: '--font-gelasio',
+  weight: '400 700',
   display: 'swap',
   preload: false,
+  fallback: ['Georgia', 'serif'],
 });
 
 /**
@@ -95,7 +93,7 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body
-        className={`${geist.variable} ${geistMono.variable} ${gelasio.variable} antialiased`}
+        className={`${GeistSans.variable} ${GeistMono.variable} ${gelasio.variable} antialiased`}
         suppressHydrationWarning
       >
         <AdaptiveProvider initialMobileLayout={initialMobileLayout}>

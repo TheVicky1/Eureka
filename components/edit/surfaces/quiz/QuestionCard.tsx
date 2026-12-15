@@ -42,8 +42,8 @@ const TYPES: QuizQuestionType[] = ['single', 'multiple', 'short_answer'];
 /** Per-type accent: a quiz scene's question types read at a glance by colour. */
 const TYPE_ACCENT: Record<QuizQuestionType, { badge: string; rail: string }> = {
   single: {
-    badge: 'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300',
-    rail: 'from-violet-400 to-violet-600',
+    badge: 'bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300',
+    rail: 'from-brand-400 to-brand-600',
   },
   multiple: {
     badge: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300',
@@ -56,7 +56,7 @@ const TYPE_ACCENT: Record<QuizQuestionType, { badge: string; rail: string }> = {
 };
 
 /** Brand-violet focus treatment shared by every text input in the form. */
-const FOCUS = 'focus-visible:border-violet-400 focus-visible:ring-violet-400/25';
+const FOCUS = 'focus-visible:border-brand-400 focus-visible:ring-brand-400/25';
 
 /** Stop a pointer event from reaching the Reorder.Item drag listener. */
 const stopDrag = (e: React.PointerEvent) => e.stopPropagation();
@@ -87,7 +87,7 @@ export function QuestionCard({ question: q, index, expanded, onToggle }: Props) 
       className={cn(
         'group/card relative overflow-hidden rounded-2xl border bg-white transition-shadow dark:bg-zinc-900',
         expanded
-          ? 'border-violet-200/80 shadow-[0_12px_32px_-16px_rgba(114,46,209,0.35)] dark:border-violet-500/25'
+          ? 'border-brand-200/80 shadow-[0_12px_32px_-16px_rgba(114,46,209,0.35)] dark:border-brand-500/25'
           : 'border-zinc-200/80 hover:border-zinc-300 hover:shadow-[0_8px_24px_-16px_rgba(24,24,27,0.25)] dark:border-zinc-800 dark:hover:border-zinc-700',
       )}
     >
@@ -105,8 +105,7 @@ export function QuestionCard({ question: q, index, expanded, onToggle }: Props) 
       <div
         className={cn(
           'flex items-center gap-2 py-2 pr-2.5 pl-3 transition-colors',
-          expanded &&
-            'bg-gradient-to-r from-violet-50/60 to-transparent dark:from-violet-500/[0.06]',
+          expanded && 'bg-gradient-to-r from-brand-50/60 to-transparent dark:from-brand-500/[0.06]',
         )}
       >
         <button
@@ -126,7 +125,7 @@ export function QuestionCard({ question: q, index, expanded, onToggle }: Props) 
           <ChevronRight
             className={cn(
               'h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200',
-              expanded && 'rotate-90 text-violet-500',
+              expanded && 'rotate-90 text-brand-500',
             )}
           />
           <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-zinc-100 font-mono text-xs font-semibold text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
@@ -300,7 +299,7 @@ export function QuestionCard({ question: q, index, expanded, onToggle }: Props) 
                   disabled={(q.options?.length ?? 0) >= MAX_OPTIONS}
                   onPointerDown={stopDrag}
                   onClick={() => addQuizOption(q.id)}
-                  className="mt-0.5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-zinc-200 py-2 text-xs font-medium text-zinc-500 transition-colors hover:border-violet-300 hover:bg-violet-50/60 hover:text-violet-600 disabled:pointer-events-none disabled:opacity-40 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-violet-500/40 dark:hover:bg-violet-500/10 dark:hover:text-violet-300"
+                  className="mt-0.5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-zinc-200 py-2 text-xs font-medium text-zinc-500 transition-colors hover:border-brand-300 hover:bg-brand-50/60 hover:text-brand-600 disabled:pointer-events-none disabled:opacity-40 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-brand-500/40 dark:hover:bg-brand-500/10 dark:hover:text-brand-300"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   {t('edit.quiz.addOption')}
@@ -315,7 +314,7 @@ export function QuestionCard({ question: q, index, expanded, onToggle }: Props) 
               scoring model instead. */}
           {!choice && (
             <>
-              <div className="flex items-start gap-2.5 rounded-xl border border-violet-200/70 bg-violet-50/50 px-3 py-2.5 text-xs leading-relaxed text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/[0.07] dark:text-violet-300">
+              <div className="flex items-start gap-2.5 rounded-xl border border-brand-200/70 bg-brand-50/50 px-3 py-2.5 text-xs leading-relaxed text-brand-700 dark:border-brand-500/20 dark:bg-brand-500/[0.07] dark:text-brand-300">
                 <Sparkles className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} />
                 <span>{t('edit.quiz.shortAnswerGradingNote')}</span>
               </div>

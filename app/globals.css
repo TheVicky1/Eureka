@@ -19,6 +19,18 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Brand shades support the existing chrome's light/dark utility pairs. */
+  --color-brand-50: #f4f6ff;
+  --color-brand-100: #e9edfd;
+  --color-brand-200: #d3dcfc;
+  --color-brand-300: #bbc8ff;
+  --color-brand-400: #8ea6ff;
+  --color-brand-500: #4969ed;
+  --color-brand-600: #3155e7;
+  --color-brand-700: #2443c9;
+  --color-brand-800: #233b9e;
+  --color-brand-900: #202f70;
+  --color-brand-950: #141f46;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
@@ -624,4 +636,8 @@ img[src='/brand/eureka-banner.png'] {
 }
 .dark img[src='/brand/eureka-banner.png'] {
   filter: brightness(0) invert(1);
+}
+
+.home-mobile-heading {
+  font-family: var(--font-gelasio), Georgia, serif;
 }

@@ -52,7 +52,7 @@ export function ThemeToggle() {
               className={cn(
                 'w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2',
                 theme === value &&
-                  'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400',
+                  'bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400',
               )}
             >
               <Icon className="w-4 h-4" />

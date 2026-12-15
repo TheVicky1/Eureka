@@ -153,7 +153,7 @@ export function InlineThinkingControl({
 
   // leading-[14px]：SelectValue 带 line-clamp-1（裁切溢出），10px 字配 1 倍行高会切掉字形下半
   const selectTriggerCls =
-    'h-6 min-w-[84px] rounded-full border-0 bg-blue-100 px-2 py-0 !text-[10px] font-medium leading-[14px] text-blue-700 shadow-none focus-visible:ring-0 data-[size=sm]:h-6 dark:bg-blue-900/40 dark:text-blue-200 [&_svg]:size-3';
+    'h-6 min-w-[84px] rounded-full border-0 bg-brand-100 px-2 py-0 !text-[10px] font-medium leading-[14px] text-brand-700 shadow-none focus-visible:ring-0 data-[size=sm]:h-6 dark:bg-brand-900/40 dark:text-brand-200 [&_svg]:size-3';
   const selectItemCls = 'py-1 text-xs';
   const hasAutoBudget =
     (capability.control === 'toggle-budget' || capability.control === 'budget-only') &&
@@ -179,8 +179,8 @@ export function InlineThinkingControl({
       onPointerDown={(event) => event.stopPropagation()}
       onKeyDown={(event) => event.stopPropagation()}
     >
-      <Brain className="size-3.5 shrink-0 text-blue-500" />
-      <div className="flex min-w-0 items-center gap-0.5 rounded-full border border-blue-200/70 bg-white/65 p-0.5 dark:border-blue-800/70 dark:bg-blue-950/25">
+      <Brain className="size-3.5 shrink-0 text-brand-500" />
+      <div className="flex min-w-0 items-center gap-0.5 rounded-full border border-brand-200/70 bg-white/65 p-0.5 dark:border-brand-800/70 dark:bg-brand-950/25">
         {hasAutoBudget && (
           <Select
             value={autoBudgetMode}
@@ -278,8 +278,8 @@ export function InlineThinkingControl({
         {(capability.control === 'toggle-budget' || capability.control === 'budget-only') &&
           capability.budgetRange &&
           (!hasAutoBudget || autoBudgetMode === 'enabled') && (
-            <label className="ml-0.5 grid h-6 shrink-0 grid-cols-[auto_60px] items-stretch overflow-hidden rounded-full border border-blue-200/70 bg-background dark:border-blue-800/70">
-              <span className="grid h-[22px] shrink-0 place-items-center border-r border-blue-200/70 bg-muted/30 px-2 font-sans text-[11px] font-medium leading-[22px] text-muted-foreground dark:border-blue-800/70">
+            <label className="ml-0.5 grid h-6 shrink-0 grid-cols-[auto_60px] items-stretch overflow-hidden rounded-full border border-brand-200/70 bg-background dark:border-brand-800/70">
+              <span className="grid h-[22px] shrink-0 place-items-center border-r border-brand-200/70 bg-muted/30 px-2 font-sans text-[11px] font-medium leading-[22px] text-muted-foreground dark:border-brand-800/70">
                 {t('toolbar.thinkingBudget')}
               </span>
               <input
@@ -416,7 +416,7 @@ export function ModelPicker({
               {selectedEntry && <ProviderLogo group={selectedEntry.group} className="size-4" />}
               <span className="min-w-0 flex-1 truncate text-left font-mono">{selectedLabel}</span>
               {thinkingBadge && (
-                <span className="shrink-0 rounded-full bg-blue-100 px-1.5 py-0.5 text-[9px] font-semibold leading-none text-blue-700 dark:bg-blue-900/40 dark:text-blue-200">
+                <span className="shrink-0 rounded-full bg-brand-100 px-1.5 py-0.5 text-[9px] font-semibold leading-none text-brand-700 dark:bg-brand-900/40 dark:text-brand-200">
                   {thinkingBadge}
                 </span>
               )}
@@ -485,7 +485,7 @@ export function ModelPicker({
               className={cn(
                 'mb-1 flex min-h-9 w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left transition-colors',
                 !value
-                  ? 'bg-blue-50 text-blue-700 ring-1 ring-blue-200 dark:bg-blue-950/25 dark:text-blue-300 dark:ring-blue-800'
+                  ? 'bg-brand-50 text-brand-700 ring-1 ring-brand-200 dark:bg-brand-950/25 dark:text-brand-300 dark:ring-brand-800'
                   : 'hover:bg-muted/60',
               )}
             >
@@ -498,7 +498,7 @@ export function ModelPicker({
                   </span>
                 )}
               </span>
-              {!value && <Check className="size-3.5 shrink-0 text-blue-600 dark:text-blue-400" />}
+              {!value && <Check className="size-3.5 shrink-0 text-brand-600 dark:text-brand-400" />}
             </button>
           )}
 
@@ -541,7 +541,7 @@ export function ModelPicker({
                       className={cn(
                         'mb-0.5 flex min-h-9 w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-left transition-colors',
                         isSelected
-                          ? 'bg-blue-50 text-blue-700 ring-1 ring-blue-200 dark:bg-blue-950/25 dark:text-blue-300 dark:ring-blue-800'
+                          ? 'bg-brand-50 text-brand-700 ring-1 ring-brand-200 dark:bg-brand-950/25 dark:text-brand-300 dark:ring-brand-800'
                           : 'hover:bg-muted/60',
                       )}
                     >
@@ -563,7 +563,7 @@ export function ModelPicker({
                         />
                       )}
                       {isSelected && (
-                        <Check className="size-3.5 shrink-0 text-blue-600 dark:text-blue-400" />
+                        <Check className="size-3.5 shrink-0 text-brand-600 dark:text-brand-400" />
                       )}
                     </div>
                   );

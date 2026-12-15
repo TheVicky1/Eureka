@@ -879,13 +879,13 @@ function VoiceProfileRow({
 }) {
   const iconClassName =
     kind === 'auto'
-      ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
+      ? 'bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300'
       : kind === 'clone'
         ? 'bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300'
         : 'bg-muted text-muted-foreground';
   const badgeClassName =
     badgeTone === 'default'
-      ? 'border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-800/70 dark:bg-blue-950/40 dark:text-blue-300'
+      ? 'border-brand-200 bg-brand-50 text-brand-700 dark:border-brand-800/70 dark:bg-brand-950/40 dark:text-brand-300'
       : badgeTone === 'warning'
         ? 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-300'
         : 'border-border/70 bg-background text-muted-foreground';

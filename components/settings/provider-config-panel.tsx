@@ -345,7 +345,7 @@ export function ProviderConfigPanel({ view, apply, entry }: ServicePanelProps) {
       {/* Models - No selection state, just list for management */}
       <div className="space-y-3">
         {entry.registryId === 'azure' && (
-          <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-700 dark:border-blue-800 dark:bg-blue-950/30 dark:text-blue-300">
+          <div className="rounded-lg border border-brand-200 bg-brand-50 p-3 text-sm text-brand-700 dark:border-brand-800 dark:bg-brand-950/30 dark:text-brand-300">
             {t('settings.azureDeploymentHint')}
           </div>
         )}

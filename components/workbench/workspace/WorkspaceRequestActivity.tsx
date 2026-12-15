@@ -402,7 +402,7 @@ function RequestPreview({
             style={{ animationDuration: '4s' }}
           />
           <div
-            className="absolute bottom-0 right-1/4 size-96 animate-pulse rounded-full bg-purple-500/10 blur-3xl motion-reduce:animate-none"
+            className="absolute bottom-0 right-1/4 size-96 animate-pulse rounded-full bg-brand-500/10 blur-3xl motion-reduce:animate-none"
             style={{ animationDuration: '6s' }}
           />
         </div>
@@ -620,7 +620,7 @@ function QuestionCard({
       className={cn(CARD, 'mx-auto max-w-xl px-7 pb-5 pt-6 text-left')}
     >
       <EquippedSkills skills={skills} t={t} className="mb-3 justify-start" />
-      <div className="flex items-center gap-1.5 text-xs font-medium text-violet-600 dark:text-violet-300">
+      <div className="flex items-center gap-1.5 text-xs font-medium text-brand-600 dark:text-brand-300">
         <MessageCircleQuestion className="size-4" aria-hidden="true" />
         {t('workbench.question.waiting')}
       </div>
@@ -709,9 +709,9 @@ function EquippedSkills({
             initial={reduced ? false : { opacity: 0, y: -4, scale: 0.92 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: reduced ? 0 : 0.45, ease: EASE }}
-            className="relative inline-flex max-w-[12rem] items-center gap-1 overflow-hidden rounded-full border border-violet-200/70 bg-white/70 px-2.5 py-0.5 text-[11px] font-medium text-violet-700 shadow-sm dark:border-violet-400/25 dark:bg-violet-500/10 dark:text-violet-200"
+            className="relative inline-flex max-w-[12rem] items-center gap-1 overflow-hidden rounded-full border border-brand-200/70 bg-white/70 px-2.5 py-0.5 text-[11px] font-medium text-brand-700 shadow-sm dark:border-brand-400/25 dark:bg-brand-500/10 dark:text-brand-200"
           >
-            <Sparkles className="size-3 shrink-0 text-violet-500" aria-hidden="true" />
+            <Sparkles className="size-3 shrink-0 text-brand-500" aria-hidden="true" />
             <span className="truncate">{title}</span>
             {reduced ? null : (
               <motion.span
@@ -785,13 +785,13 @@ function UnderstandingVisual({ prompt }: { readonly prompt: string }) {
   return (
     <div className="relative flex size-48 items-center justify-center">
       <motion.div
-        className="absolute inset-4 rounded-full bg-violet-500/10 blur-2xl"
+        className="absolute inset-4 rounded-full bg-brand-500/10 blur-2xl"
         animate={{ scale: [1, 1.1, 1], opacity: [0.35, 0.6, 0.35] }}
         transition={{ duration: 3.2, repeat: Infinity }}
       />
       <div className="relative w-44 overflow-hidden rounded-xl border border-slate-200 bg-white p-3 text-left shadow-xl dark:border-slate-700 dark:bg-slate-800">
         <div className="mb-2 flex items-center gap-1.5">
-          <span className="size-1.5 rounded-full bg-violet-500" />
+          <span className="size-1.5 rounded-full bg-brand-500" />
           <span className="h-1.5 w-10 rounded-full bg-slate-200 dark:bg-slate-700" />
         </div>
         <p className="line-clamp-4 text-[11px] leading-relaxed text-slate-700 dark:text-slate-200">
@@ -807,7 +807,7 @@ function UnderstandingVisual({ prompt }: { readonly prompt: string }) {
           ))}
         </div>
         <motion.div
-          className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-violet-400/15 to-transparent"
+          className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-brand-400/15 to-transparent"
           initial={{ left: '-60%' }}
           animate={{ left: '130%' }}
           transition={{ duration: 2.2, repeat: Infinity, repeatDelay: 1, ease: 'linear' }}

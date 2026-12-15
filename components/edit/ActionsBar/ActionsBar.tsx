@@ -665,7 +665,7 @@ function SpeechClip({
     <div
       data-cue-card=""
       className={cn(
-        'relative flex h-full w-[340px] shrink-0 flex-col overflow-hidden rounded-xl border border-border/85 bg-white/75 shadow-sm transition-colors focus-within:border-violet-400 hover:border-violet-300/70 dark:bg-slate-800/50 dark:hover:border-violet-500/40',
+        'relative flex h-full w-[340px] shrink-0 flex-col overflow-hidden rounded-xl border border-border/85 bg-white/75 shadow-sm transition-colors focus-within:border-brand-400 hover:border-brand-300/70 dark:bg-slate-800/50 dark:hover:border-brand-500/40',
         needsText && INCOMPLETE_CLIP,
       )}
     >
@@ -866,7 +866,7 @@ function DiscussionClip({
     <div
       data-cue-card=""
       className={cn(
-        'relative flex h-full w-[240px] shrink-0 flex-col overflow-hidden rounded-xl border border-gray-200/80 bg-white/70 shadow-sm transition-colors focus-within:border-violet-400 hover:border-violet-300/70 dark:border-gray-700/60 dark:bg-slate-800/50 dark:hover:border-violet-500/40',
+        'relative flex h-full w-[240px] shrink-0 flex-col overflow-hidden rounded-xl border border-gray-200/80 bg-white/70 shadow-sm transition-colors focus-within:border-brand-400 hover:border-brand-300/70 dark:border-gray-700/60 dark:bg-slate-800/50 dark:hover:border-brand-500/40',
         needsTopic && INCOMPLETE_CLIP,
       )}
     >
@@ -994,7 +994,7 @@ function CueMarker({
       className={cn(
         'relative flex h-full w-[104px] shrink-0 flex-col overflow-hidden rounded-xl border border-gray-200/80 bg-white/65 shadow-sm transition-colors dark:border-gray-700/60 dark:bg-slate-800/40',
         bound
-          ? 'cursor-pointer hover:border-violet-300/70 dark:hover:border-violet-500/40'
+          ? 'cursor-pointer hover:border-brand-300/70 dark:hover:border-brand-500/40'
           : 'cursor-grab active:cursor-grabbing',
         needsTarget && cn('border-dashed', m.dash),
       )}

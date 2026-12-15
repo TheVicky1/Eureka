@@ -250,7 +250,7 @@ export function CanvasToolbar({
                       step={0.05}
                       value={ttsVolume}
                       onChange={(event) => onVolumeChange?.(parseFloat(event.target.value))}
-                      className="min-w-0 flex-1 accent-violet-600"
+                      className="min-w-0 flex-1 accent-brand-600"
                     />
                     <span className="w-10 text-end tabular-nums">
                       {Math.round(ttsVolume * 100)}%
@@ -260,7 +260,7 @@ export function CanvasToolbar({
                     <span>{t('mobileClassroom.playSound')}</span>
                     <input
                       type="checkbox"
-                      className="size-5 accent-violet-600"
+                      className="size-5 accent-brand-600"
                       disabled={!ttsEnabled}
                       checked={!!ttsEnabled && !ttsMuted}
                       onChange={onToggleMute}
@@ -271,7 +271,7 @@ export function CanvasToolbar({
                       <span>{t('roundtable.autoPlay')}</span>
                       <input
                         type="checkbox"
-                        className="size-5 accent-violet-600"
+                        className="size-5 accent-brand-600"
                         checked={!!autoPlayLecture}
                         onChange={onToggleAutoPlay}
                       />
@@ -296,7 +296,7 @@ export function CanvasToolbar({
                       'text-[11px] font-semibold tabular-nums leading-none',
                       'active:scale-90',
                       playbackSpeed !== 1
-                        ? 'text-violet-600 dark:text-violet-400 bg-violet-500/10 dark:bg-violet-400/10'
+                        ? 'text-brand-600 dark:text-brand-400 bg-brand-500/10 dark:bg-brand-400/10'
                         : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200',
                     )}
                     aria-label="Playback speed"
@@ -360,7 +360,7 @@ export function CanvasToolbar({
                     e.stopPropagation();
                     onContinueDiscussion();
                   }}
-                  className="flex items-center gap-1.5 h-6 px-2.5 rounded-md border border-purple-200 dark:border-purple-700 bg-white/70 dark:bg-gray-800/70 text-purple-600 dark:text-purple-300 text-[11px] font-semibold whitespace-nowrap hover:bg-purple-50 dark:hover:bg-purple-900/20 active:scale-95 transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 h-6 px-2.5 rounded-md border border-brand-200 dark:border-brand-700 bg-white/70 dark:bg-gray-800/70 text-brand-600 dark:text-brand-300 text-[11px] font-semibold whitespace-nowrap hover:bg-brand-50 dark:hover:bg-brand-900/20 active:scale-95 transition-all cursor-pointer"
                   title={t('roundtable.softClosing')}
                 >
                   <span data-discussion-label>{t('roundtable.softClosing')}</span>
@@ -380,7 +380,7 @@ export function CanvasToolbar({
                 ctrlBtn,
                 'w-7 h-6',
                 engineState === 'playing'
-                  ? 'text-violet-600 dark:text-violet-400'
+                  ? 'text-brand-600 dark:text-brand-400'
                   : 'text-gray-500 dark:text-gray-400',
               )}
               aria-label={engineState === 'playing' ? 'Pause' : 'Play'}
@@ -422,7 +422,7 @@ export function CanvasToolbar({
                       ctrlBtn,
                       'w-8 h-6',
                       autoPlayLecture
-                        ? 'text-violet-600 dark:text-violet-400'
+                        ? 'text-brand-600 dark:text-brand-400'
                         : 'text-gray-500 dark:text-gray-400',
                     )}
                     aria-label="Auto-play"
@@ -448,7 +448,7 @@ export function CanvasToolbar({
               ctrlBtn,
               'w-6 h-6',
               whiteboardOpen
-                ? 'text-violet-600 dark:text-violet-400'
+                ? 'text-brand-600 dark:text-brand-400'
                 : 'text-gray-500 dark:text-gray-400',
             )}
             title={whiteboardOpen ? t('whiteboard.minimize') : t('whiteboard.open')}
@@ -460,7 +460,7 @@ export function CanvasToolbar({
               <PencilLine className="w-3.5 h-3.5" />
             )}
             {!whiteboardOpen && whiteboardElementCount > 0 && (
-              <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 bg-violet-500 dark:bg-violet-400 rounded-full" />
+              <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 bg-brand-500 dark:bg-brand-400 rounded-full" />
             )}
           </button>
 
@@ -475,7 +475,7 @@ export function CanvasToolbar({
               className={cn(
                 'relative flex h-6 w-6 items-center justify-center rounded-md transition-all',
                 elementPickActive
-                  ? 'bg-violet-500/15 text-violet-700 ring-1 ring-violet-400/40 dark:text-violet-300'
+                  ? 'bg-brand-500/15 text-brand-700 ring-1 ring-brand-400/40 dark:text-brand-300'
                   : 'text-gray-500 hover:bg-gray-500/[0.08] dark:text-gray-400',
                 !canPickSlideElement && 'cursor-not-allowed opacity-35',
               )}
@@ -520,7 +520,7 @@ export function CanvasToolbar({
               ctrlBtn,
               'w-6 h-6',
               isPresenting
-                ? 'text-violet-600 dark:text-violet-400'
+                ? 'text-brand-600 dark:text-brand-400'
                 : 'text-gray-500 dark:text-gray-400',
             )}
             aria-label={presentationLabel}
