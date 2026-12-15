@@ -5,6 +5,7 @@ import { cookies, headers } from 'next/headers';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import localFont from 'next/font/local';
+import { metadataBaseFor } from '@/lib/brand/metadata';
 import { DEFAULT_BRAND } from '@/lib/brand/brand-config';
 import './globals.css';
 import '@openmaic/renderer/fonts.css';
@@ -57,7 +58,7 @@ export const viewport: Viewport = {
   ],
 };
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: { default: DEFAULT_BRAND.productName, template: `%s | ${DEFAULT_BRAND.productName}` },
   applicationName: DEFAULT_BRAND.productName,
   manifest: '/site.webmanifest',
@@ -71,6 +72,10 @@ export const metadata: Metadata = {
   description:
     'Eureka turns your notes into a live, interactive classroom with AI teachers, classmates, quizzes and hands-on learning.',
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { ...metadata, metadataBase: metadataBaseFor(await headers()) };
+}
 
 export default async function RootLayout({
   children,
