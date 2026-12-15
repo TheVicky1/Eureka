@@ -12,10 +12,25 @@ for (const theme of ['light', 'dark'] as const) {
 
       test('renders Eureka chrome, settings, and a persisted classroom', async ({ page }) => {
         test.setTimeout(120_000);
+        const pageErrors: string[] = [];
+        page.on('pageerror', (error) => pageErrors.push(error.message));
         await page.addInitScript((value) => localStorage.setItem('theme', value), theme);
         await page.route('**/api/github-stars', (route) => route.fulfill({ json: { stars: 7 } }));
         await page.goto(workbench ? '/workspace' : '/');
+        // Development tooling can cover the account button; production has no portal.
+        await page.addStyleTag({ content: 'nextjs-portal { display: none !important; }' });
         await expect(page).toHaveTitle('Eureka');
+        if (workbench && width >= 768) {
+          const tour = page.getByTestId('workspace-tour');
+          await expect(tour).toBeVisible();
+          await expect(tour).toContainText('Welcome to Eureka');
+          await page.screenshot({
+            path: `e2e/screenshots/22-tour-${theme}-${width}.png`,
+            fullPage: true,
+          });
+          await page.getByTestId('workspace-tour-skip').click();
+          await expect(tour).toBeHidden();
+        }
         await expect(page.locator('html')).toHaveClass(theme === 'dark' ? /dark/ : /^(?!.*dark)/);
         const logo = page.locator('img[src="/brand/eureka-banner.png"]:visible').first();
         await expect(logo).toBeVisible();
@@ -37,8 +52,23 @@ for (const theme of ['light', 'dark'] as const) {
         await page.screenshot({ path: `e2e/screenshots/22-${label}.png`, fullPage: true });
 
         if (workbench) {
-          if (width < 768) await page.getByTestId('pro-mobile-menu').click();
-          await page.getByTestId('workspace-account').click();
+          const openAccount = async () => {
+            if (width < 768 && !(await page.getByTestId('pro-mobile-drawer').isVisible())) {
+              await page.getByTestId('pro-mobile-menu').click();
+            }
+            await page.getByRole('button', { name: 'Account and settings', exact: true }).click();
+          };
+          await openAccount();
+          await page.getByTestId('workspace-account-about').click();
+          const about = page.getByTestId('workspace-about');
+          await expect(about).toContainText('Built on OpenMAIC (MIT)');
+          await expect(about.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute(
+            'href',
+            'https://github.com/TheVicky1/Eureka',
+          );
+          await page.screenshot({ path: `e2e/screenshots/22-about-${label}.png`, fullPage: true });
+          await about.getByRole('button', { name: 'Close', exact: true }).click();
+          await openAccount();
           await page.getByTestId('workspace-account-settings').click();
         } else if (width < 768) {
           await page.getByTestId('home-options-open').click();
@@ -63,12 +93,14 @@ for (const theme of ['light', 'dark'] as const) {
           scenes: [createMockScene(id)],
         });
         await page.goto(`/classroom/${id}`);
+        await page.addStyleTag({ content: 'nextjs-portal { display: none !important; }' });
         await expect(page.locator('[data-playback-stage]')).toBeVisible();
         await expect(page).toHaveTitle('Eureka');
         await page.screenshot({
           path: `e2e/screenshots/22-classroom-${label}.png`,
           fullPage: true,
         });
+        expect(pageErrors).toEqual([]);
       });
     });
   }
@@ -94,3 +126,21 @@ test('serves Eureka browser icons, manifest, and social preview', async ({ page 
   expect(response.headers()['content-type']).toContain('image/png');
   expect((await response.body()).byteLength).toBeGreaterThan(10_000);
 });
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`brands the access-code gate in ${theme} mode`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript((value) => localStorage.setItem('theme', value), theme);
+    await page.route('**/api/access-code/status', (route) =>
+      route.fulfill({ json: { success: true, enabled: true, authenticated: false } }),
+    );
+    await page.goto('/');
+    await page.addStyleTag({ content: 'nextjs-portal { display: none !important; }' });
+    const modal = page.getByTestId('access-code-modal');
+    await expect(modal).toBeVisible();
+    await expect(modal).toContainText('Eureka');
+    await expect(modal).not.toContainText('OpenMAIC');
+    await expect(modal.getByRole('textbox')).toBeFocused();
+    await page.screenshot({ path: `e2e/screenshots/22-access-code-${theme}.png`, fullPage: true });
+  });
+}

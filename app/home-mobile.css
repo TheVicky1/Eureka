@@ -172,7 +172,7 @@
 }
 .home-page[data-mobile='true'] .home-speech[data-state='active'] {
   background: var(--primary);
-  color: white;
+  color: var(--primary-foreground);
 }
 .home-page[data-mobile='true'] .home-send {
   width: 44px;
