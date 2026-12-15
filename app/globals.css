@@ -121,7 +121,7 @@
   --popover-foreground: oklch(0.985 0 0);
   --primary: #8ea6ff;
   --primary-hover: #bbc8ff;
-  --primary-foreground: oklch(0.985 0 0);
+  --primary-foreground: #0d1117;
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -140,7 +140,7 @@
   --sidebar: #161d2a;
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: #8ea6ff;
-  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-primary-foreground: #0d1117;
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
@@ -632,7 +632,9 @@ body[data-maic-editor='true'] .editable-element-text li,
    artwork and adapt its ink to the current surface without duplicate assets. */
 img[src='/brand/eureka-banner.png'] {
   filter: brightness(0) saturate(100%);
-  object-fit: contain;
+  aspect-ratio: 8 / 1;
+  object-fit: cover;
+  max-width: 100%;
 }
 .dark img[src='/brand/eureka-banner.png'] {
   filter: brightness(0) invert(1);
@@ -640,4 +642,8 @@ img[src='/brand/eureka-banner.png'] {
 
 .home-mobile-heading {
   font-family: var(--font-gelasio), Georgia, serif;
+}
+
+.home-brand {
+  max-width: 100%;
 }

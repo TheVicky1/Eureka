@@ -785,7 +785,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
                 className={cn(
                   'w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2',
                   theme === 'light' &&
-                    'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400',
+                    'bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400',
                 )}
               >
                 <Sun className="w-4 h-4" />
@@ -799,7 +799,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
                 className={cn(
                   'w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2',
                   theme === 'dark' &&
-                    'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400',
+                    'bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400',
                 )}
               >
                 <Moon className="w-4 h-4" />
@@ -813,7 +813,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
                 className={cn(
                   'w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2',
                   theme === 'system' &&
-                    'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400',
+                    'bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400',
                 )}
               >
                 <Monitor className="w-4 h-4" />
@@ -848,11 +848,11 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
       {/* ═══ Background Decor ═══ */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div
-          className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse"
+          className="absolute top-0 left-1/4 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl animate-pulse"
           style={{ animationDuration: '4s' }}
         />
         <div
-          className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse"
+          className="absolute bottom-0 right-1/4 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl animate-pulse"
           style={{ animationDuration: '6s' }}
         />
       </div>
@@ -894,7 +894,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
             heroEnter('fade-in zoom-in-97 duration-300 delay-350'),
           )}
         >
-          <div className="home-composer w-full rounded-2xl border border-border/60 bg-card/80 backdrop-blur-xl shadow-xl shadow-black/[0.03] dark:shadow-black/20 transition-shadow focus-within:shadow-2xl focus-within:shadow-blue-500/[0.06]">
+          <div className="home-composer w-full rounded-2xl border border-border/60 bg-card/80 backdrop-blur-xl shadow-xl shadow-black/[0.03] dark:shadow-black/20 transition-shadow focus-within:shadow-2xl focus-within:shadow-brand-500/[0.06]">
             {/* ── Greeting + Profile + Agents ── */}
             {!mobile && (
               <div className="home-profile relative z-20 flex items-start justify-between">
@@ -1469,7 +1469,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
                                 />
                                 {/* Search view: show the owning folder as a badge. */}
                                 {!mobile && isSearching && classroom.folderId && (
-                                  <span className="absolute bottom-2 left-2 z-10 inline-flex items-center gap-1 rounded-md bg-blue-500/80 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm pointer-events-none">
+                                  <span className="absolute bottom-2 left-2 z-10 inline-flex items-center gap-1 rounded-md bg-brand-500/80 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm pointer-events-none">
                                     <Folder className="size-2.5" />
                                     {folderNameById.get(classroom.folderId) ?? ''}
                                   </span>
@@ -1734,7 +1734,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
           onClick={() => setOpen(true)}
         >
           <div className="shrink-0 relative">
-            <div className="size-8 rounded-full overflow-hidden ring-[1.5px] ring-border/30 group-hover:ring-blue-400/60 dark:group-hover:ring-blue-400/40 transition-all duration-300">
+            <div className="size-8 rounded-full overflow-hidden ring-[1.5px] ring-border/30 group-hover:ring-brand-400/60 dark:group-hover:ring-brand-400/40 transition-all duration-300">
               <img src={avatar} alt="" className="size-full object-cover" />
             </div>
             <div className="absolute -bottom-0.5 -right-0.5 size-3.5 rounded-full bg-white dark:bg-slate-800 border border-border/40 flex items-center justify-center opacity-60 group-hover:opacity-100 transition-opacity">
@@ -1787,7 +1787,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
                     setAvatarPickerOpen(!avatarPickerOpen);
                   }}
                 >
-                  <div className="size-8 rounded-full overflow-hidden ring-[1.5px] ring-blue-300/70 dark:ring-blue-500/40 transition-all duration-300">
+                  <div className="size-8 rounded-full overflow-hidden ring-[1.5px] ring-brand-300/70 dark:ring-brand-500/40 transition-all duration-300">
                     <img src={avatar} alt="" className="size-full object-cover" />
                   </div>
                   <motion.div
@@ -1825,7 +1825,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
                       />
                       <button
                         onClick={commitName}
-                        className="shrink-0 size-5 rounded flex items-center justify-center text-blue-500 hover:bg-blue-100 dark:hover:bg-blue-900/30"
+                        className="shrink-0 size-5 rounded flex items-center justify-center text-brand-500 hover:bg-brand-100 dark:hover:bg-brand-900/30"
                       >
                         <Check className="size-3" />
                       </button>
@@ -1877,7 +1877,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
                               'size-7 rounded-full overflow-hidden bg-gray-50 dark:bg-gray-800 cursor-pointer transition-all duration-150',
                               'hover:scale-110 active:scale-95',
                               avatar === url
-                                ? 'ring-2 ring-blue-400 dark:ring-blue-500 ring-offset-0'
+                                ? 'ring-2 ring-brand-400 dark:ring-brand-500 ring-offset-0'
                                 : 'hover:ring-1 hover:ring-muted-foreground/30',
                             )}
                           >
@@ -1889,7 +1889,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
                             'size-7 rounded-full flex items-center justify-center cursor-pointer transition-all duration-150 border border-dashed',
                             'hover:scale-110 active:scale-95',
                             isCustomAvatar(avatar)
-                              ? 'ring-2 ring-blue-400 dark:ring-blue-500 ring-offset-0 border-blue-300 dark:border-blue-600 bg-blue-50 dark:bg-blue-900/30'
+                              ? 'ring-2 ring-brand-400 dark:ring-brand-500 ring-offset-0 border-brand-300 dark:border-brand-600 bg-brand-50 dark:bg-brand-900/30'
                               : 'border-muted-foreground/30 text-muted-foreground/50 hover:border-muted-foreground/50',
                           )}
                           onClick={() => avatarInputRef.current?.click()}
@@ -2077,7 +2077,7 @@ function ClassroomCard({
           <ThumbnailSkeleton />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="size-12 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-100 dark:from-blue-900/30 dark:to-blue-900/30 flex items-center justify-center">
+            <div className="size-12 rounded-2xl bg-gradient-to-br from-brand-100 to-brand-100 dark:from-brand-900/30 dark:to-brand-900/30 flex items-center justify-center">
               <span className="text-xl opacity-50">📄</span>
             </div>
           </div>
@@ -2192,7 +2192,7 @@ function ClassroomCard({
         {runStatus ? (
           <CourseRunStatusLabel status={runStatus} />
         ) : (
-          <span className="shrink-0 inline-flex items-center rounded-full bg-blue-100 dark:bg-blue-900/30 px-2 py-0.5 text-[11px] font-medium text-blue-600 dark:text-blue-400">
+          <span className="shrink-0 inline-flex items-center rounded-full bg-brand-100 dark:bg-brand-900/30 px-2 py-0.5 text-[11px] font-medium text-brand-600 dark:text-brand-400">
             {classroom.sceneCount} {t('classroom.slides')} · {formatDate(classroom.updatedAt)}
           </span>
         )}
@@ -2214,7 +2214,7 @@ function ClassroomCard({
               onBlur={commitRename}
               maxLength={100}
               placeholder={t('classroom.renamePlaceholder')}
-              className="w-full bg-transparent border-b border-blue-400/60 text-[15px] font-medium text-foreground/90 outline-none placeholder:text-muted-foreground/40"
+              className="w-full bg-transparent border-b border-brand-400/60 text-[15px] font-medium text-foreground/90 outline-none placeholder:text-muted-foreground/40"
             />
           </div>
         ) : (

@@ -201,7 +201,7 @@ describe.skipIf(!process.env.PG_CONTRACT_URL)('ChatGPT sign-in and token rotatio
     expect(Object.fromEntries(params)).toMatchObject({
       response_type: 'code',
       client_id: 'dynamic_agent_client',
-      agent_name_hint: 'OpenMAIC',
+      agent_name_hint: 'Eureka',
       redirect_uri: 'http://127.0.0.1:3000/auth/callback',
       resource: 'https://api.openai.com/v1',
       code_challenge_method: 'S256',

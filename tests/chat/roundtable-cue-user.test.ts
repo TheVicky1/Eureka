@@ -174,7 +174,7 @@ describe('Roundtable suggested replies', () => {
       const surface = bubble!.firstElementChild!.classList;
       expect(surface.contains('border-dashed')).toBe(true);
       expect(surface.contains('rounded-br-sm')).toBe(true);
-      expect(surface.contains('bg-purple-600/95')).toBe(false);
+      expect(surface.contains('bg-brand-600/95')).toBe(false);
       if (!isPresenting) expect(bubble?.getAttribute('class')).toContain('justify-end');
     },
   );
