@@ -1,3 +1,4 @@
+import { DEFAULT_BRAND } from '@/lib/brand/brand-config';
 import { qrPngDataUrl } from '@/lib/export/qr-png';
 import { ellipsizeShareText, wrapShareText } from './report-share-text';
 import {
@@ -37,7 +38,7 @@ export async function renderReportShareImage(
   const printedDestination = destination ? reportShareDisplayUrl(destination) : '';
   const background = reportShareCampaign.backgrounds[theme];
   const [logo, qr, artwork] = await Promise.all([
-    loadImage('/openmaic-share-logo.png'),
+    loadImage(DEFAULT_BRAND.logoSrc),
     destination ? qrPngDataUrl(destination).then(loadImage) : null,
     background ? loadImage(background) : null,
   ]);
@@ -77,12 +78,12 @@ export async function renderReportShareImage(
   canvas.height = height;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Image canvas unavailable');
-  const ink = dark ? '#f5f2ff' : '#211c38';
-  const muted = dark ? '#c3bbdc' : '#625b77';
-  const accent = dark ? '#c3a5ff' : '#722ed1';
+  const ink = dark ? '#f5f2ff' : '#14162A';
+  const muted = dark ? '#c3bbdc' : '#5D6175';
+  const accent = dark ? '#8EA6FF' : '#3155E7';
   const gradient = ctx.createLinearGradient(0, 0, width, height);
-  gradient.addColorStop(0, dark ? '#181125' : '#faf7ff');
-  gradient.addColorStop(1, dark ? '#30204d' : '#e9dfff');
+  gradient.addColorStop(0, dark ? '#0D1117' : '#F7F5EF');
+  gradient.addColorStop(1, dark ? '#161D2A' : '#E9EDFD');
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, width, height);
   if (artwork) ctx.drawImage(artwork, 0, 0, width, height);
@@ -188,15 +189,16 @@ export async function renderReportShareImage(
       color,
     );
   }
-  // Use the supplied official wordmark intact; no platform-font imitation.
+  // Keep the supplied white wordmark legible on both share-image themes.
+  box(52, 44, 368, 140, '#2443C9', 16);
   ctx.drawImage(logo, 64, 56, 344, 344 * (logo.naturalHeight / logo.naturalWidth));
   // A compact party-popper illustration uses vectors instead of emoji fonts.
   ctx.save();
   ctx.translate(1030, 92);
   ctx.rotate(-0.2);
   const cone = ctx.createLinearGradient(-40, 40, 28, -18);
-  cone.addColorStop(0, dark ? '#8e60da' : '#722ed1');
-  cone.addColorStop(1, dark ? '#d3b7ff' : '#c6a0f0');
+  cone.addColorStop(0, dark ? '#8EA6FF' : '#3155E7');
+  cone.addColorStop(1, dark ? '#BBC8FF' : '#8EA6FF');
   ctx.fillStyle = cone;
   ctx.beginPath();
   ctx.moveTo(-43, 43);
