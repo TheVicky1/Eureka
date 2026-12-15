@@ -37,8 +37,8 @@
 /* ── Tokens ──────────────────────────────────────────────────────────────
    Slate ramp + brand violet, matching the rest of the product. */
 .ws-root {
-  --ws-canvas-top: #f8fafc; /* slate-50  */
-  --ws-canvas-bottom: #f1f5f9; /* slate-100 */
+  --ws-canvas-top: #f7f5ef; /* slate-50  */
+  --ws-canvas-bottom: #f7f5ef; /* slate-100 */
   --ws-rail: rgba(255, 255, 255, 0.72);
   --ws-surface: rgba(255, 255, 255, 0.82);
 
@@ -55,9 +55,9 @@
        faint   2.5:1  DECORATION ONLY — separators, rules. Never text.
 
      The palette is unchanged: these are all slate steps, just further apart. */
-  --ws-ink: #0f172a; /* slate-900 */
+  --ws-ink: #14162a; /* slate-900 */
   --ws-ink-soft: #334155; /* slate-700 */
-  --ws-ink-mute: #64748b; /* slate-500 */
+  --ws-ink-mute: #5d6175; /* slate-500 */
   --ws-ink-faint: #94a3b8; /* slate-400 */
 
   --ws-line: rgba(15, 23, 42, 0.11);
@@ -119,9 +119,9 @@
      translucent: a popover you can read the list through is not a popover. */
   --ws-raised: #ffffff;
 
-  --ws-accent: #7c3aed; /* violet-600, the product's accent */
-  --ws-accent-thread: rgba(124, 58, 237, 0.32);
-  --ws-accent-wash: rgba(124, 58, 237, 0.08);
+  --ws-accent: var(--primary); /* violet-600, the product's accent */
+  --ws-accent-thread: rgba(49, 85, 231, 0.32);
+  --ws-accent-wash: rgba(49, 85, 231, 0.08);
 
   --ws-live: #10b981; /* emerald-500, as v2 */
   --ws-fail: #f43f5e; /* rose-500,   as v2 */
@@ -138,7 +138,7 @@
   --ws-lift-focus:
     0 0 0 1px var(--ws-accent-thread), 0 0 0 4px var(--ws-accent-wash),
     0 2px 3px -1px rgba(15, 23, 42, 0.04), 0 8px 16px -4px rgba(15, 23, 42, 0.055),
-    0 22px 40px -14px rgba(15, 23, 42, 0.08), 0 40px 70px -34px rgba(124, 58, 237, 0.14);
+    0 22px 40px -14px rgba(15, 23, 42, 0.08), 0 40px 70px -34px rgba(49, 85, 231, 0.14);
   --ws-lift-sm:
     0 1px 1px rgba(15, 23, 42, 0.03), 0 2px 4px -1px rgba(15, 23, 42, 0.035),
     0 6px 12px -6px rgba(15, 23, 42, 0.045);
@@ -155,8 +155,8 @@
 }
 
 .dark .ws-root {
-  --ws-canvas-top: #020617; /* slate-950 */
-  --ws-canvas-bottom: #0f172a; /* slate-900 */
+  --ws-canvas-top: #0d1117; /* slate-950 */
+  --ws-canvas-bottom: #0d1117; /* slate-900 */
   --ws-rail: rgba(15, 23, 42, 0.62);
   --ws-surface: rgba(15, 23, 42, 0.78);
 
@@ -181,9 +181,9 @@
 
   --ws-raised: #1e293b; /* slate-800 — one step above the slate-900 canvas */
 
-  --ws-accent: #a78bfa; /* violet-400 reads on slate-950 */
-  --ws-accent-thread: rgba(167, 139, 250, 0.36);
-  --ws-accent-wash: rgba(167, 139, 250, 0.1);
+  --ws-accent: var(--primary); /* violet-400 reads on slate-950 */
+  --ws-accent-thread: rgba(142, 166, 255, 0.36);
+  --ws-accent-wash: rgba(142, 166, 255, 0.1);
 
   --ws-lift:
     0 1px 1px rgba(0, 0, 0, 0.3), 0 4px 10px -3px rgba(0, 0, 0, 0.32),
@@ -191,7 +191,7 @@
   --ws-lift-focus:
     0 0 0 1px var(--ws-accent-thread), 0 0 0 4px var(--ws-accent-wash),
     0 2px 4px -1px rgba(0, 0, 0, 0.3), 0 10px 20px -5px rgba(0, 0, 0, 0.36),
-    0 26px 48px -16px rgba(0, 0, 0, 0.44), 0 44px 76px -36px rgba(167, 139, 250, 0.2);
+    0 26px 48px -16px rgba(0, 0, 0, 0.44), 0 44px 76px -36px rgba(142, 166, 255, 0.2);
   --ws-lift-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 10px -4px rgba(0, 0, 0, 0.34);
   --ws-lift-sm-hover: 0 2px 4px rgba(0, 0, 0, 0.34), 0 8px 16px -6px rgba(0, 0, 0, 0.4);
 
@@ -214,7 +214,7 @@
   background-image:
     /* the pool behind hero + composer — violet-white, so the brand tints the
        light rather than sitting in a swatch somewhere */
-    radial-gradient(58% 34% at 50% 43%, rgba(124, 58, 237, 0.062), rgba(124, 58, 237, 0) 72%),
+    radial-gradient(58% 34% at 50% 43%, rgba(49, 85, 231, 0.062), rgba(49, 85, 231, 0) 72%),
     /* a white core inside the pool, so the falloff is not one flat cone and
        the composer sits in the brightest part of the canvas */
     radial-gradient(40% 24% at 50% 47%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 74%),
@@ -232,7 +232,7 @@
 
 .dark .ws-canvas {
   background-image:
-    radial-gradient(62% 36% at 50% 43%, rgba(167, 139, 250, 0.075), rgba(167, 139, 250, 0) 70%),
+    radial-gradient(62% 36% at 50% 43%, rgba(142, 166, 255, 0.075), rgba(142, 166, 255, 0) 70%),
     radial-gradient(36% 22% at 50% 47%, rgba(226, 232, 240, 0.045), rgba(226, 232, 240, 0) 72%),
     var(--ws-grain);
 }
@@ -781,14 +781,14 @@
   width: 46px;
   height: 46px;
   border-radius: 12px;
-  filter: drop-shadow(0 6px 14px rgba(124, 58, 237, 0.22))
+  filter: drop-shadow(0 6px 14px rgba(49, 85, 231, 0.22))
     drop-shadow(0 1px 2px rgba(15, 23, 42, 0.1));
   user-select: none;
   -webkit-user-drag: none;
 }
 
 .dark .ws-hero-mark {
-  filter: drop-shadow(0 6px 18px rgba(167, 139, 250, 0.26))
+  filter: drop-shadow(0 6px 18px rgba(142, 166, 255, 0.26))
     drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
 }
 
@@ -1873,7 +1873,7 @@
   background-color: #0b1020;
   background-image:
     radial-gradient(900px 420px at 50% 18%, rgba(139, 92, 246, 0.14), transparent 70%),
-    radial-gradient(700px 500px at 92% 85%, rgba(124, 58, 237, 0.1), transparent 70%),
+    radial-gradient(700px 500px at 92% 85%, rgba(49, 85, 231, 0.1), transparent 70%),
     radial-gradient(600px 400px at 6% 70%, rgba(59, 130, 246, 0.08), transparent 70%);
 }
 
@@ -1896,7 +1896,7 @@
   background-color: #0b1020;
   background-image:
     radial-gradient(900px 420px at 50% 18%, rgba(139, 92, 246, 0.14), transparent 70%),
-    radial-gradient(700px 500px at 92% 85%, rgba(124, 58, 237, 0.1), transparent 70%),
+    radial-gradient(700px 500px at 92% 85%, rgba(49, 85, 231, 0.1), transparent 70%),
     radial-gradient(600px 400px at 6% 70%, rgba(59, 130, 246, 0.08), transparent 70%);
 }
 
@@ -1919,7 +1919,7 @@
 }
 
 .ws-root .ws-new:hover {
-  border-color: rgba(124, 58, 237, 0.3);
+  border-color: rgba(49, 85, 231, 0.3);
   transform: none;
 }
 
@@ -1948,7 +1948,7 @@
 }
 
 .ws-nav-item:hover {
-  background: rgba(124, 58, 237, 0.06);
+  background: rgba(49, 85, 231, 0.06);
   color: var(--ws-ink);
 }
 
@@ -1962,7 +1962,7 @@
 }
 
 .ws-rail[data-variant='drawer'] .ws-new:hover {
-  background: rgba(167, 139, 250, 0.08);
+  background: rgba(142, 166, 255, 0.08);
   transform: none;
   box-shadow: none;
 }
@@ -1997,7 +1997,7 @@
 }
 
 .dark .ws-nav-item:hover {
-  background: rgba(167, 139, 250, 0.08);
+  background: rgba(142, 166, 255, 0.08);
 }
 
 .dark .ws-nav-item[aria-current='page'] {
@@ -2081,12 +2081,12 @@
 
 .ws-account:hover,
 .ws-account[data-state='open'] {
-  background: rgba(124, 58, 237, 0.07);
+  background: rgba(49, 85, 231, 0.07);
 }
 
 .dark .ws-account:hover,
 .dark .ws-account[data-state='open'] {
-  background: rgba(167, 139, 250, 0.1);
+  background: rgba(142, 166, 255, 0.1);
 }
 
 .ws-account:focus-visible,
@@ -2120,7 +2120,7 @@
 }
 
 .ws-account-mini[data-state='open'] {
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+  box-shadow: 0 0 0 3px rgba(49, 85, 231, 0.18);
 }
 
 .ws-account-signin {
@@ -2133,11 +2133,11 @@
   height: 34px;
   padding: 0 14px;
   border-radius: 10px;
-  background: #7c3aed;
+  background: var(--primary);
   color: #fff;
   font-size: 13.5px;
   font-weight: 600;
-  box-shadow: 0 4px 12px -4px rgba(124, 58, 237, 0.6);
+  box-shadow: 0 4px 12px -4px rgba(49, 85, 231, 0.6);
 }
 
 .ws-account-signin:hover {
@@ -2365,7 +2365,7 @@
 
 .ws-mini-seg-on {
   background: #fff;
-  color: #7c3aed;
+  color: var(--primary);
   box-shadow: 0 1px 2px rgba(25, 25, 60, 0.08);
 }
 
@@ -2437,7 +2437,7 @@
 }
 
 .ws-page-btn:hover:not(:disabled) {
-  border-color: rgba(124, 58, 237, 0.3);
+  border-color: rgba(49, 85, 231, 0.3);
   color: var(--ws-ink);
 }
 
@@ -2611,7 +2611,7 @@
 }
 
 .ws-head-icon:hover:not(:disabled) {
-  background: rgba(124, 58, 237, 0.08);
+  background: rgba(49, 85, 231, 0.08);
   color: var(--ws-ink);
 }
 
@@ -2656,12 +2656,12 @@
 }
 
 .ws-head-chat:hover {
-  background: rgba(124, 58, 237, 0.08);
+  background: rgba(49, 85, 231, 0.08);
   border-color: var(--ws-accent);
 }
 
 .dark .ws-head-chat:hover {
-  background: rgba(167, 139, 250, 0.12);
+  background: rgba(142, 166, 255, 0.12);
 }
 
 .ws-head-chat:focus-visible {
@@ -2694,7 +2694,7 @@
 }
 
 .ws-gh-pill:hover {
-  border-color: rgba(124, 58, 237, 0.3);
+  border-color: rgba(49, 85, 231, 0.3);
   color: var(--ws-ink);
 }
 
@@ -2723,7 +2723,7 @@
 }
 
 .dark .ws-root .ws-composer {
-  border-color: rgba(167, 139, 250, 0.28);
+  border-color: rgba(142, 166, 255, 0.28);
   background-color: rgba(15, 23, 42, 0.82);
   box-shadow:
     0 10px 40px -14px rgba(139, 92, 246, 0.35),
@@ -2944,7 +2944,7 @@
   height: 28px;
   padding: 0 12px;
   border-radius: 8px;
-  background: #7c3aed;
+  background: var(--primary);
   font-size: 12.5px;
   font-weight: 500;
   color: #fff;
@@ -2979,7 +2979,7 @@
 .ws-page-btn-primary,
 .dark .ws-page-btn-primary {
   border-color: transparent;
-  background: #7c3aed;
+  background: var(--primary);
   color: #fff;
 }
 

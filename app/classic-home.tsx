@@ -56,6 +56,7 @@ import { cn } from '@/lib/utils';
 import { SettingsDialog } from '@/components/settings';
 import { GenerationToolbar } from '@/components/generation/generation-toolbar';
 import { AgentBar } from '@/components/agent/agent-bar';
+import { useBrand } from '@/lib/brand/brand-context';
 import { useTheme } from '@/lib/hooks/use-theme';
 import { useRestorePresetAgentChoice } from '@/lib/hooks/use-restore-preset-agent-choice';
 import {
@@ -150,6 +151,7 @@ const initialFormState: FormState = {
 /** The Classic home rendered at `/` when the workbench entry is off. */
 export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number }) {
   const { t, locale } = useI18n();
+  const brand = useBrand();
   const { theme, setTheme } = useTheme();
   const router = useRouter();
   const mobile = useMobileLayout();
@@ -720,7 +722,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
     <div
       data-testid="home-page"
       data-mobile={mobile}
-      className="home-page min-h-[100dvh] w-full bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900 flex flex-col items-center p-4 pt-16 md:p-8 md:pt-16 overflow-x-hidden"
+      className="home-page min-h-[100dvh] w-full bg-background flex flex-col items-center p-4 pt-16 md:p-8 md:pt-16 overflow-x-hidden"
     >
       <input
         ref={fileInputRef}
@@ -783,7 +785,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
                 className={cn(
                   'w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2',
                   theme === 'light' &&
-                    'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400',
+                    'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400',
                 )}
               >
                 <Sun className="w-4 h-4" />
@@ -797,7 +799,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
                 className={cn(
                   'w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2',
                   theme === 'dark' &&
-                    'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400',
+                    'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400',
                 )}
               >
                 <Moon className="w-4 h-4" />
@@ -811,7 +813,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
                 className={cn(
                   'w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2',
                   theme === 'system' &&
-                    'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400',
+                    'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400',
                 )}
               >
                 <Monitor className="w-4 h-4" />
@@ -850,7 +852,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
           style={{ animationDuration: '4s' }}
         />
         <div
-          className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse"
+          className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse"
           style={{ animationDuration: '6s' }}
         />
       </div>
@@ -865,8 +867,8 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
         {/* ── Logo ── */}
         <div className="home-brand relative">
           <img
-            src="/logo-horizontal.png"
-            alt="OpenMAIC"
+            src={brand.logoSrc}
+            alt={brand.productName}
             className={cn(
               'h-12 md:h-16 mb-2 -ml-2 md:-ml-3',
               heroEnter('fade-in zoom-in-90 duration-500 delay-100'),
@@ -892,7 +894,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
             heroEnter('fade-in zoom-in-97 duration-300 delay-350'),
           )}
         >
-          <div className="home-composer w-full rounded-2xl border border-border/60 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-xl shadow-black/[0.03] dark:shadow-black/20 transition-shadow focus-within:shadow-2xl focus-within:shadow-violet-500/[0.06]">
+          <div className="home-composer w-full rounded-2xl border border-border/60 bg-card/80 backdrop-blur-xl shadow-xl shadow-black/[0.03] dark:shadow-black/20 transition-shadow focus-within:shadow-2xl focus-within:shadow-blue-500/[0.06]">
             {/* ── Greeting + Profile + Agents ── */}
             {!mobile && (
               <div className="home-profile relative z-20 flex items-start justify-between">
@@ -1467,7 +1469,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
                                 />
                                 {/* Search view: show the owning folder as a badge. */}
                                 {!mobile && isSearching && classroom.folderId && (
-                                  <span className="absolute bottom-2 left-2 z-10 inline-flex items-center gap-1 rounded-md bg-violet-500/80 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm pointer-events-none">
+                                  <span className="absolute bottom-2 left-2 z-10 inline-flex items-center gap-1 rounded-md bg-blue-500/80 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm pointer-events-none">
                                     <Folder className="size-2.5" />
                                     {folderNameById.get(classroom.folderId) ?? ''}
                                   </span>
@@ -1617,8 +1619,15 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
       )}
 
       {/* Footer — flows with content, at the very end */}
-      <div className="home-footer mt-auto pt-12 pb-4 text-center text-xs text-muted-foreground/40">
-        OpenMAIC Open Source Project
+      <div className="home-footer mt-auto pt-12 pb-4 text-center text-xs text-muted-foreground">
+        <a
+          href="https://github.com/THU-MAIC/OpenMAIC"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-4"
+        >
+          {t('brand.attribution')}
+        </a>
       </div>
     </div>
   );
@@ -1725,7 +1734,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
           onClick={() => setOpen(true)}
         >
           <div className="shrink-0 relative">
-            <div className="size-8 rounded-full overflow-hidden ring-[1.5px] ring-border/30 group-hover:ring-violet-400/60 dark:group-hover:ring-violet-400/40 transition-all duration-300">
+            <div className="size-8 rounded-full overflow-hidden ring-[1.5px] ring-border/30 group-hover:ring-blue-400/60 dark:group-hover:ring-blue-400/40 transition-all duration-300">
               <img src={avatar} alt="" className="size-full object-cover" />
             </div>
             <div className="absolute -bottom-0.5 -right-0.5 size-3.5 rounded-full bg-white dark:bg-slate-800 border border-border/40 flex items-center justify-center opacity-60 group-hover:opacity-100 transition-opacity">
@@ -1778,7 +1787,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
                     setAvatarPickerOpen(!avatarPickerOpen);
                   }}
                 >
-                  <div className="size-8 rounded-full overflow-hidden ring-[1.5px] ring-violet-300/70 dark:ring-violet-500/40 transition-all duration-300">
+                  <div className="size-8 rounded-full overflow-hidden ring-[1.5px] ring-blue-300/70 dark:ring-blue-500/40 transition-all duration-300">
                     <img src={avatar} alt="" className="size-full object-cover" />
                   </div>
                   <motion.div
@@ -1816,7 +1825,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
                       />
                       <button
                         onClick={commitName}
-                        className="shrink-0 size-5 rounded flex items-center justify-center text-violet-500 hover:bg-violet-100 dark:hover:bg-violet-900/30"
+                        className="shrink-0 size-5 rounded flex items-center justify-center text-blue-500 hover:bg-blue-100 dark:hover:bg-blue-900/30"
                       >
                         <Check className="size-3" />
                       </button>
@@ -1868,7 +1877,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
                               'size-7 rounded-full overflow-hidden bg-gray-50 dark:bg-gray-800 cursor-pointer transition-all duration-150',
                               'hover:scale-110 active:scale-95',
                               avatar === url
-                                ? 'ring-2 ring-violet-400 dark:ring-violet-500 ring-offset-0'
+                                ? 'ring-2 ring-blue-400 dark:ring-blue-500 ring-offset-0'
                                 : 'hover:ring-1 hover:ring-muted-foreground/30',
                             )}
                           >
@@ -1880,7 +1889,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
                             'size-7 rounded-full flex items-center justify-center cursor-pointer transition-all duration-150 border border-dashed',
                             'hover:scale-110 active:scale-95',
                             isCustomAvatar(avatar)
-                              ? 'ring-2 ring-violet-400 dark:ring-violet-500 ring-offset-0 border-violet-300 dark:border-violet-600 bg-violet-50 dark:bg-violet-900/30'
+                              ? 'ring-2 ring-blue-400 dark:ring-blue-500 ring-offset-0 border-blue-300 dark:border-blue-600 bg-blue-50 dark:bg-blue-900/30'
                               : 'border-muted-foreground/30 text-muted-foreground/50 hover:border-muted-foreground/50',
                           )}
                           onClick={() => avatarInputRef.current?.click()}
@@ -2068,7 +2077,7 @@ function ClassroomCard({
           <ThumbnailSkeleton />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="size-12 rounded-2xl bg-gradient-to-br from-violet-100 to-blue-100 dark:from-violet-900/30 dark:to-blue-900/30 flex items-center justify-center">
+            <div className="size-12 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-100 dark:from-blue-900/30 dark:to-blue-900/30 flex items-center justify-center">
               <span className="text-xl opacity-50">📄</span>
             </div>
           </div>
@@ -2183,7 +2192,7 @@ function ClassroomCard({
         {runStatus ? (
           <CourseRunStatusLabel status={runStatus} />
         ) : (
-          <span className="shrink-0 inline-flex items-center rounded-full bg-violet-100 dark:bg-violet-900/30 px-2 py-0.5 text-[11px] font-medium text-violet-600 dark:text-violet-400">
+          <span className="shrink-0 inline-flex items-center rounded-full bg-blue-100 dark:bg-blue-900/30 px-2 py-0.5 text-[11px] font-medium text-blue-600 dark:text-blue-400">
             {classroom.sceneCount} {t('classroom.slides')} · {formatDate(classroom.updatedAt)}
           </span>
         )}
@@ -2205,7 +2214,7 @@ function ClassroomCard({
               onBlur={commitRename}
               maxLength={100}
               placeholder={t('classroom.renamePlaceholder')}
-              className="w-full bg-transparent border-b border-violet-400/60 text-[15px] font-medium text-foreground/90 outline-none placeholder:text-muted-foreground/40"
+              className="w-full bg-transparent border-b border-blue-400/60 text-[15px] font-medium text-foreground/90 outline-none placeholder:text-muted-foreground/40"
             />
           </div>
         ) : (

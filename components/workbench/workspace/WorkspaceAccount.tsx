@@ -659,6 +659,16 @@ function AboutDialog({
           <DialogDescription className="text-[13px] leading-relaxed text-foreground/80">
             {t('workspace.account.aboutBody')}
           </DialogDescription>
+          <p className="text-xs text-muted-foreground">
+            <a
+              href="https://github.com/THU-MAIC/OpenMAIC"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4"
+            >
+              {t('brand.attribution')}
+            </a>
+          </p>
           <a
             href={OPENMAIC_GITHUB_URL}
             target="_blank"
