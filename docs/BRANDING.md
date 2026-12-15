@@ -65,7 +65,8 @@ supplied through the same extension.
 ## Shared ownership
 
 The repository link and cached stars now target `TheVicky1/Eureka`. Platform
-review is needed for `lib/server/github-stars.ts` and the narrow display-name
+review is needed for `lib/workbench/shell-links.ts`, `lib/server/github-stars.ts`,
+and the narrow display-name
 changes in `lib/server/chatgpt-plan/{oauth,route}.ts` (Vicky).
 
 The PBL workspace mark, achievement image, and image download name use Eureka.
@@ -93,3 +94,43 @@ classroom, fonts, logos, browser metadata and the generated social image at
 `NEXT_PUBLIC_WORKBENCH_ENABLED=true` and `OPENMAIC_AGENT_RUNTIME_ENABLED=true`.
 Both runs need PostgreSQL. Screenshots are written to ignored
 `e2e/screenshots/22-*` paths for PR evidence, not committed into the repository.
+
+
+## Issue #22 verification record
+
+Verified on Node 22.24.0 with an isolated PostgreSQL database and no real model
+credentials. The browser uses the installed Chrome through a temporary local
+Playwright configuration; the repository's normal Chromium configuration is
+unchanged.
+
+| Check | Result |
+| --- | --- |
+| `pnpm check` | Passed |
+| `pnpm lint` | Passed: 0 errors, 19 existing warnings |
+| `pnpm exec tsc --noEmit` | Passed |
+| `pnpm check:i18n-keys` | Passed: all 12 locales |
+| `pnpm build` | Passed, including standalone packaging and social-image generation |
+| Classic entry, final production build | 7 browser tests passed |
+| Workbench entry, both workbench gates enabled | 7 browser tests passed |
+| Branding/fallback regression recheck | 11 files, 133 tests passed |
+| OAuth sessions against PostgreSQL and a local test issuer | 19 tests passed |
+
+The broad unit run completed with 17,431 passing tests, 978 skipped tests,
+seven failed tests and two worker-start failures. The affected files were
+rechecked after restoring generated workspace artifacts, with serial workers
+and time for cold route imports: all passed. The two remaining files were
+also checked against the unchanged import baseline and passed. This records
+the broad run and focused reruns separately; it does not claim a subsequent
+single green full-suite run.
+
+Browser proof covers the home/workbench at 390px and 1440px in both themes,
+settings, About and upstream attribution, onboarding, actual server-persisted
+classroom content, local font loading, repository links, icons, the manifest,
+Open Graph PNG output, and both themes of the access-code gate. The gate's
+status is simulated for its display checks; authentication semantics are
+unchanged. Page errors are asserted absent in the main UI flows.
+
+Screenshots remain under `e2e/screenshots/22-*` for review and eventual PR
+upload. Build caches were cleared after verification to recover host disk
+space; no application data or user configuration was removed. No PR was
+opened as part of implementation.

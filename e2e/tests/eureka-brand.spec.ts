@@ -83,6 +83,11 @@ for (const theme of ['light', 'dark'] as const) {
         await page.screenshot({ path: `e2e/screenshots/22-settings-${label}.png`, fullPage: true });
 
         const id = uniqueStageId('eureka-brand');
+        const scene = createMockScene(id);
+        scene.title = 'Projectile motion';
+        scene.content.canvas.elements[0].content =
+          '<p style="font-size:40px;color:#14162A">Projectile motion</p>';
+        scene.actions = [];
         await seedServerDocument(page, {
           stage: {
             ...guide.stage,
@@ -90,11 +95,16 @@ for (const theme of ['light', 'dark'] as const) {
             name: 'Eureka verification',
             description: 'Brand verification',
           },
-          scenes: [createMockScene(id)],
+          scenes: [scene],
         });
         await page.goto(`/classroom/${id}`);
         await page.addStyleTag({ content: 'nextjs-portal { display: none !important; }' });
         await expect(page.locator('[data-playback-stage]')).toBeVisible();
+        await expect(
+          page
+            .getByTestId('classroom-canvas-region')
+            .getByText('Projectile motion', { exact: true }),
+        ).toBeVisible();
         await expect(page).toHaveTitle('Eureka');
         await page.screenshot({
           path: `e2e/screenshots/22-classroom-${label}.png`,
