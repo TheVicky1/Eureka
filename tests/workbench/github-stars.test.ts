@@ -20,6 +20,6 @@ describe('formatStarCount', () => {
 
 describe('OPENMAIC_GITHUB_REPO', () => {
   it('is the owner/repo pair of the public repository URL', () => {
-    expect(OPENMAIC_GITHUB_REPO).toBe('THU-MAIC/OpenMAIC');
+    expect(OPENMAIC_GITHUB_REPO).toBe('TheVicky1/Eureka');
   });
 });
