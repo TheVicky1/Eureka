@@ -1,7 +1,8 @@
 services:
   eureka:
     build:
-      context: .
+      context: ..
+      dockerfile: docker/Dockerfile
       args:
         - ALPINE_MIRROR=${ALPINE_MIRROR:-}
         - NPM_REGISTRY=${NPM_REGISTRY:-}
@@ -34,7 +35,7 @@ services:
       # single-user owner); .env.local is read after it, so a key set there
       # (for example an external DATABASE_URL) overrides the default.
       - docker-compose.defaults.env
-      - .env.local
+      - ../.env.local
     depends_on:
       postgres:
         condition: service_healthy
@@ -115,7 +116,7 @@ services:
   # the render needs no outbound at all.
   render-service:
     build:
-      context: .
+      context: ..
       dockerfile: render-service/Dockerfile
       args:
         - NPM_REGISTRY=${NPM_REGISTRY:-}

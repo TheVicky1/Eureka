@@ -42,10 +42,10 @@ const CODE_FILES = [
   'playwright.config.ts',
 ];
 const CONFIG_FILES = [
-  'Dockerfile',
-  'docker-compose.yml',
-  'docker-compose.db.yml',
-  'docker-compose.defaults.env',
+  'docker/Dockerfile',
+  'docker/docker-compose.yml',
+  'docker/docker-compose.db.yml',
+  'docker/docker-compose.defaults.env',
   '.env.example',
   'package.json',
   '.github/workflows/ci.yml',

@@ -18,7 +18,7 @@ CI, deploys, model providers, chat-app integration, and anything not listed unde
 | [#14](https://github.com/TheVicky1/Eureka/issues/14) | Staging and production deploy | P1 |
 | [#15](https://github.com/TheVicky1/Eureka/issues/15) | Chat apps: OpenClaw, Telegram, Slack (feature 11) | P1 |
 
-Paths: `.github/`, `Dockerfile`, `docker-compose*.yml`, `.env.example`, `eureka.example.yml`, `package.json`, `pnpm-lock.yaml`, `next.config.ts`, `lib/ai/`, `lib/server/model-config/`, `skills/eureka/`.
+Paths: `.github/`, `docker/`, `.env.example`, `eureka.example.yml`, `package.json`, `pnpm-lock.yaml`, `next.config.ts`, `lib/ai/`, `lib/server/model-config/`, `skills/eureka/`.
 
 ### Learning engine: Abhinav Singh (@OfficialAbhinavSingh)
 

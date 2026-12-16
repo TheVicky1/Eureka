@@ -29,7 +29,7 @@ interface ComposeService {
   stop_grace_period?: string;
 }
 
-const compose = yaml.load(readFileSync(path.join(root, 'docker-compose.yml'), 'utf8')) as {
+const compose = yaml.load(readFileSync(path.join(root, 'docker/docker-compose.yml'), 'utf8')) as {
   services: Record<string, ComposeService>;
   volumes: Record<string, unknown>;
 };
@@ -81,7 +81,7 @@ describe('docker-compose.yml', () => {
     // `environment:` would beat .env.local.
     expect(defaultOf(app.environment, 'DATABASE_URL')).toBeUndefined();
     // The same variable initializes the role and builds the default URL.
-    expect(readEnvFile('docker-compose.defaults.env').DATABASE_URL).toBe(
+    expect(readEnvFile('docker/docker-compose.defaults.env').DATABASE_URL).toBe(
       'postgres://eureka:${PERSISTENCE_POSTGRES_PASSWORD:-eureka-dev}@postgres:5432/eureka',
     );
     expect(postgres.environment).toContain(
@@ -95,7 +95,9 @@ describe('docker-compose.yml', () => {
 
   it('passes its default DATABASE_URL through boot validation', async () => {
     const { requireDatabaseUrl } = await import('@/lib/server/database-requirement');
-    expect(() => requireDatabaseUrl(readEnvFile('docker-compose.defaults.env'))).not.toThrow();
+    expect(() =>
+      requireDatabaseUrl(readEnvFile('docker/docker-compose.defaults.env')),
+    ).not.toThrow();
   });
 
   it('publishes the app on loopback by default, from the variable it passes to the app', () => {
@@ -106,7 +108,7 @@ describe('docker-compose.yml', () => {
   });
 
   it('reads its defaults before .env.local, so .env.local overrides them', () => {
-    expect(app.env_file).toEqual(['docker-compose.defaults.env', '.env.local']);
+    expect(app.env_file).toEqual(['docker-compose.defaults.env', '../.env.local']);
     // Keys in `environment` would beat .env.local; the owner settings must not be there.
     for (const key of ['DATABASE_URL', 'OWNER_SINGLE_USER', 'OWNER_CLAIM_TRIGGER']) {
       expect(defaultOf(app.environment, key), key).toBeUndefined();
@@ -114,7 +116,7 @@ describe('docker-compose.yml', () => {
   });
 
   it('defaults to single-user mode and leaves claims explicit', () => {
-    const defaults = readEnvFile('docker-compose.defaults.env');
+    const defaults = readEnvFile('docker/docker-compose.defaults.env');
     expect(defaults).toEqual({
       DATABASE_URL: expect.stringMatching(/@postgres:5432\/eureka$/),
       OWNER_SINGLE_USER: 'true',
@@ -133,7 +135,7 @@ describe('docker-compose.yml', () => {
     expect(grace, 'stop_grace_period in whole seconds').not.toBeNull();
     const graceMs = Number(grace![1]) * 1000;
     const stopTimeoutMs = Number(
-      readEnvFile('docker-compose.defaults.env').EUREKA_AGENT_RUNTIME_STOP_TIMEOUT_MS,
+      readEnvFile('docker/docker-compose.defaults.env').EUREKA_AGENT_RUNTIME_STOP_TIMEOUT_MS,
     );
     expect(graceMs).toBeGreaterThan(10_000);
     expect(stopTimeoutMs).toBeGreaterThan(0);
@@ -141,7 +143,7 @@ describe('docker-compose.yml', () => {
   });
 
   function stubComposeEnvironment(publishAddress: string, accessCode = ''): void {
-    for (const [key, value] of Object.entries(readEnvFile('docker-compose.defaults.env'))) {
+    for (const [key, value] of Object.entries(readEnvFile('docker/docker-compose.defaults.env'))) {
       vi.stubEnv(key, value);
     }
     vi.stubEnv('PERSISTENCE_SHARED_OWNER_ID', '');
@@ -164,7 +166,9 @@ describe('docker-compose.yml', () => {
 });
 
 describe('docker-compose.db.yml (`pnpm db:up`)', () => {
-  const devDb = yaml.load(readFileSync(path.join(root, 'docker-compose.db.yml'), 'utf8')) as {
+  const devDb = yaml.load(
+    readFileSync(path.join(root, 'docker/docker-compose.db.yml'), 'utf8'),
+  ) as {
     name?: string;
     services: Record<string, ComposeService & { extends?: { file?: string; service?: string } }>;
     volumes: Record<string, unknown>;
@@ -197,10 +201,10 @@ describe('docker-compose.db.yml (`pnpm db:up`)', () => {
     // from the shell or a .env file, which would otherwise override the file's
     // `name:` and point these scripts at the stack's own database.
     expect(packageJson.scripts['db:up']).toBe(
-      'docker compose -p eureka-dev-db -f docker-compose.db.yml up -d --wait postgres',
+      'docker compose -p eureka-dev-db -f docker/docker-compose.db.yml up -d --wait postgres',
     );
     expect(packageJson.scripts['db:down']).toBe(
-      'docker compose -p eureka-dev-db -f docker-compose.db.yml stop postgres',
+      'docker compose -p eureka-dev-db -f docker/docker-compose.db.yml stop postgres',
     );
   });
 

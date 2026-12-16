@@ -9,9 +9,7 @@
 
 # Platform: CI, deploy, config, providers, chat-app integration (Vicky)
 /.github/                                @TheVicky1
-/Dockerfile                              @TheVicky1
-/docker-compose*.yml                     @TheVicky1
-/docker-compose.defaults.env             @TheVicky1
+/docker/                                 @TheVicky1
 /.env.example                            @TheVicky1
 /eureka.example.yml                    @TheVicky1
 /package.json                            @TheVicky1

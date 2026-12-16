@@ -43,7 +43,7 @@ jobs:
       - name: Check deployment artifacts
         id: check
         run: |
-          if [ -f Dockerfile ]; then
+          if [ -f docker/Dockerfile ]; then
             echo "has_docker=true" >> "$GITHUB_OUTPUT"
           else
             echo "has_docker=false" >> "$GITHUB_OUTPUT"
@@ -121,6 +121,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
+          file: docker/Dockerfile
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

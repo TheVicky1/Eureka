@@ -19,7 +19,7 @@ describe('render-service container contract', () => {
   });
 
   it('uses the explicit standard single-job profile in Compose', () => {
-    const compose = read('../docker-compose.yml');
+    const compose = read('../docker/docker-compose.yml');
     expect(compose).toContain('RENDER_MAX_CONCURRENCY=1');
     expect(compose).toContain('RENDER_MAX_CONCURRENT_EXTRACTIONS=1');
     expect(compose).toContain('RENDER_RESOURCE_PROFILE=${RENDER_RESOURCE_PROFILE:-standard}');
