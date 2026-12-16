@@ -1,8 +1,74 @@
-# Code Owners for Eureka
-# Add your 2 teammates' GitHub usernames (e.g., @friend1 @friend2) once they join the repo.
+# Code owners for Eureka.
+#
+# Each area has one owner who reviews changes to it. The owner is who to ask
+# first, not the only person allowed to edit it. See docs/TEAM.md for the full
+# split and the issues behind it. Later lines win over earlier ones.
 
-# Default owner for everything in the repository
-* @TheVicky1
+# Default: platform, tooling and anything not listed below
+*                                        @TheVicky1
 
-# CI/CD workflows and repository configuration
-/.github/ @TheVicky1
+# Platform: CI, deploy, config, providers, chat-app integration (Vicky)
+/.github/                                @TheVicky1
+/Dockerfile                              @TheVicky1
+/docker-compose*.yml                     @TheVicky1
+/docker-compose.defaults.env             @TheVicky1
+/.env.example                            @TheVicky1
+/eureka.example.yml                    @TheVicky1
+/package.json                            @TheVicky1
+/pnpm-lock.yaml                          @TheVicky1
+/next.config.ts                          @TheVicky1
+/lib/ai/                                 @TheVicky1
+/lib/server/model-config/                @TheVicky1
+/skills/eureka/                        @TheVicky1
+
+# Learning engine: generation, agents, quizzes, evals (Abhinav)
+/lib/server/generation/                  @OfficialAbhinavSingh
+/lib/server/generate-classroom-job.ts    @OfficialAbhinavSingh
+/lib/server/material-extraction/         @OfficialAbhinavSingh
+/lib/pdf/                                @OfficialAbhinavSingh
+/lib/rag/                                @OfficialAbhinavSingh
+/packages/@eureka/generation/          @OfficialAbhinavSingh
+/lib/orchestration/                      @OfficialAbhinavSingh
+/lib/quiz/                               @OfficialAbhinavSingh
+/app/api/quiz-grade/                     @OfficialAbhinavSingh
+/lib/prompts/                            @OfficialAbhinavSingh
+/lib/server/agent-runtime/               @OfficialAbhinavSingh
+/eval/                                   @OfficialAbhinavSingh
+
+# Frontend: landing page, brand, classroom UI, workbench, teaching skills,
+# Deep Interactive Mode (Harshita)
+/app/page.tsx                            @CodedStars-hub
+/app/classic-home.tsx                    @CodedStars-hub
+/app/globals.css                         @CodedStars-hub
+/app/classroom/                          @CodedStars-hub
+/app/workbench/                          @CodedStars-hub
+/components/                             @CodedStars-hub
+/lib/brand/                              @CodedStars-hub
+/lib/i18n/                               @CodedStars-hub
+/public/                                 @CodedStars-hub
+/skills/agent-runtime/                   @CodedStars-hub
+/app/api/skills/                         @CodedStars-hub
+/lib/interactive/                        @CodedStars-hub
+/components/scene-renderers/interactive-renderer.tsx @CodedStars-hub
+/components/scene-renderers/InteractiveIframeHost.tsx @CodedStars-hub
+
+# Media: voice, whiteboard, PBL, exports (Viscous106)
+/lib/audio/                              @Viscous106
+/lib/whiteboard/                         @Viscous106
+/components/whiteboard/                  @Viscous106
+/skills/pbl/                             @Viscous106
+/lib/pbl/                                @Viscous106
+/lib/server/pbl-v3/                      @Viscous106
+/app/pbl-v3/                             @Viscous106
+/components/scene-renderers/pbl/         @Viscous106
+/lib/sandbox/                            @Viscous106
+/lib/export/                             @Viscous106
+/lib/video-export/                       @Viscous106
+/render-service/                         @Viscous106
+
+# Quiz renderers sit inside components/ but belong to the quiz feature
+/components/scene-renderers/quiz-*.tsx   @OfficialAbhinavSingh @CodedStars-hub
+
+# Team docs: everyone
+/docs/                                   @TheVicky1 @OfficialAbhinavSingh @CodedStars-hub @Viscous106
+/README.md                               @TheVicky1 @OfficialAbhinavSingh @CodedStars-hub @Viscous106

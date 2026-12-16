@@ -1,0 +1,17 @@
+^packages/docs/content/docs/deployment\.ar\.mdx$
+^packages/docs/content/docs/deployment\.ja\.mdx$
+^packages/docs/content/docs/deployment\.mdx$
+^packages/docs/content/docs/deployment\.ru\.mdx$
+^packages/docs/content/docs/deployment\.zh-cn\.mdx$
+^packages/docs/content/docs/deployment\.zh-tw\.mdx$
+^packages/docs/content/docs/hosting\.mdx$
+^packages/@eureka/storage/docs/reference-server\.md$
+^packages/@eureka/storage/src/http/base-url\.ts$
+^packages/@eureka/storage/test/http-kv-store\.test\.ts$
+^tests/agent-runtime/owner-extraction-options\.test\.ts$
+^tests/pbl/v3/report-share-image\.test\.ts$
+^tests/pbl/v3/report-share\.test\.ts$
+^tests/sandbox/deployment-config\.test\.ts$
+^tests/sandbox/e2b-compatible\.test\.ts$
+^tests/sandbox/preview-policy\.test\.ts$
+^tests/server/database-password-warning\.test\.ts$
