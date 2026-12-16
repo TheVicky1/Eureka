@@ -27,8 +27,8 @@ export interface BrandConfig {
 export const DEFAULT_BRAND: BrandConfig = {
   productName: 'Eureka',
   shortName: 'Eureka',
-  logoSrc: '/logo-horizontal.png',
+  logoSrc: '/brand/eureka-banner.png',
   logoHasWordmark: true,
-  markSrc: '/eureka-mark.png',
-  themeColor: '#722ed1',
+  markSrc: '/android-chrome-192x192.png',
+  themeColor: '#3155E7',
 };

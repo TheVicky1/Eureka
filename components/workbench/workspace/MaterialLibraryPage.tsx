@@ -493,7 +493,7 @@ const nameStemEnd = (name: string) => {
  * it each row says what it is, and nothing sticks.
  */
 const STICKY_HEADER =
-  'sticky top-0 z-10 hidden border-b border-[color:var(--ws-line)] [background:linear-gradient(var(--ws-tint),var(--ws-tint)),linear-gradient(var(--ws-surface),var(--ws-surface)),var(--ws-canvas-top)] px-4 py-2.5 text-[12px] font-medium text-[color:var(--ws-ink-mute)]';
+  'ws-kb-sticky-head sticky top-0 z-10 hidden border-b border-[color:var(--ws-line)] [background:linear-gradient(var(--ws-tint),var(--ws-tint)),linear-gradient(var(--ws-surface),var(--ws-surface)),var(--ws-canvas-top)] px-4 py-2.5 text-[12px] font-medium text-[color:var(--ws-ink-mute)]';
 
 /** Hairlines between rows, lighter than the card's own edge. */
 const LIST_RULES = 'divide-y divide-[color:var(--ws-line-soft)]';
@@ -1562,7 +1562,7 @@ export function MaterialLibraryPage({
       onClick={() => fileInput.current?.click()}
       aria-describedby={perFileLimits ? limitsId : undefined}
       // The primary action: filled, as the composer's send is.
-      className="flex h-9 items-center gap-2 rounded-lg bg-primary px-3 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ws-accent)] focus-visible:ring-offset-2"
+      className="ws-kb-upload-cta flex h-9 items-center gap-2 rounded-lg bg-primary px-3 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ws-accent)] focus-visible:ring-offset-2"
     >
       <Upload className="size-4 shrink-0" aria-hidden="true" />
       {t('workspace.knowledgeBase.upload.button')}
@@ -1603,7 +1603,7 @@ export function MaterialLibraryPage({
               {t('workspace.knowledgeBase.title')}
             </h1>
             {/* Outlined, as the buttons beside it are. */}
-            <label className="flex h-9 w-full items-center gap-2 rounded-lg border border-[color:var(--ws-line)] bg-[color:var(--ws-surface)] px-3 text-[color:var(--ws-ink-mute)] transition-[border-color,box-shadow] focus-within:border-[color:var(--ws-accent-thread)] focus-within:shadow-[0_0_0_3px_var(--ws-accent-wash)] sm:w-64">
+            <label className="ws-kb-search flex h-9 w-full items-center gap-2 rounded-lg border border-[color:var(--ws-line)] bg-[color:var(--ws-surface)] px-3 text-[color:var(--ws-ink-mute)] transition-[border-color,box-shadow] focus-within:border-[color:var(--ws-accent-thread)] focus-within:shadow-[0_0_0_3px_var(--ws-accent-wash)] sm:w-64">
               <Search className="size-4 shrink-0" aria-hidden="true" />
               <input
                 data-testid="kb-search"
@@ -1669,7 +1669,7 @@ export function MaterialLibraryPage({
           // allowance, and the file storage counted apart from it.
           <section
             className={cn(
-              'grid overflow-hidden rounded-xl border border-[color:var(--ws-line)] bg-[color:var(--ws-surface)] shadow-[var(--ws-lift-sm)]',
+              'ws-kb-usage grid overflow-hidden rounded-xl border border-[color:var(--ws-line)] bg-[color:var(--ws-surface)] shadow-[var(--ws-lift-sm)]',
               Number.isFinite(tree.limits.assetUsedBytes) && 'sm:grid-cols-2',
             )}
           >
@@ -1700,7 +1700,7 @@ export function MaterialLibraryPage({
             data-testid="kb-list"
             // `clip`, not `hidden`: the rounded corners still clip, but the
             // list is no scroll container, so its column names can stick.
-            className="@container overflow-clip rounded-xl border border-[color:var(--ws-line)] bg-[color:var(--ws-surface)] shadow-[var(--ws-lift-sm)]"
+            className="ws-kb-panel @container overflow-clip rounded-xl border border-[color:var(--ws-line)] bg-[color:var(--ws-surface)] shadow-[var(--ws-lift-sm)]"
           >
             {body}
             {!searching && primary.status === 'ready' ? (

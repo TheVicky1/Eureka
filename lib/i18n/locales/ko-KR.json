@@ -26,7 +26,7 @@
     "examplesLabel": "예시 주제",
     "examplePython": "Python 기초부터 배우기",
     "exampleFourier": "직관적인 예제로 푸리에 변환 배우기",
-    "slogan": "멀티 에이전트 인터랙티브 교실에서 펼치는 생성형 학습",
+    "slogan": "노트를 올리면 라이브 수업이 열립니다.",
     "greetingWithName": "안녕하세요, {{name}}!"
   },
   "toolbar": {
@@ -601,7 +601,7 @@
     "timeline": {
       "title": "내레이션 스크립트",
       "regenAllTts": "전체 음성 다시 생성",
-      "emptyHint": "위의 동작을 축으로 끌어 시작하거나, MAIC Agent가 내레이션을 생성하도록 하세요.",
+      "emptyHint": "위의 동작을 축으로 끌어 시작하거나, Eureka Agent가 내레이션을 생성하도록 하세요.",
       "speechPlaceholder": "이 내레이션을 입력하세요…",
       "reorder": "끌어서 순서 변경",
       "moveLeft": "왼쪽으로",

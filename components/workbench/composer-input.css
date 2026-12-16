@@ -38,8 +38,8 @@
   gap: 4px;
   padding: 1px 8px 1px 6px;
   border-radius: 7px;
-  background: #f3efff;
-  color: #6d28d9;
+  background: var(--accent);
+  color: var(--primary-hover);
   font-size: 13px;
   font-weight: 500;
   line-height: 18px;
@@ -49,15 +49,15 @@
 }
 
 .dark .composer-chip {
-  background: rgba(139, 92, 246, 0.2);
-  color: #c4b5fd;
+  background: rgba(49, 85, 231, 0.2);
+  color: #bbc8ff;
 }
 
 /* In a sent message: the bubble is itself a violet tint, so the chip stands on it
    in white, and in a lighter translucent violet on the dark one. */
 .composer-chip[data-surface='bubble'] {
   background: #fff;
-  color: #6d28d9;
+  color: var(--primary-hover);
 }
 
 .dark .composer-chip[data-surface='bubble'] {

@@ -26,7 +26,7 @@
     "examplesLabel": "試試這些主題",
     "examplePython": "從零學習 Python",
     "exampleFourier": "用直觀的例子講解傅立葉轉換",
-    "slogan": "多智能體互動課室中的生成式學習",
+    "slogan": "上傳筆記，立即開課。",
     "greetingWithName": "嗨，{{name}}"
   },
   "toolbar": {
@@ -602,7 +602,7 @@
     "timeline": {
       "title": "講解腳本",
       "regenAllTts": "重新生成全部配音",
-      "emptyHint": "將動作拖曳至時間軸以開始，或讓 MAIC Agent 生成旁白。",
+      "emptyHint": "將動作拖曳至時間軸以開始，或讓 Eureka Agent 生成旁白。",
       "speechPlaceholder": "輸入此旁白內容…",
       "reorder": "拖曳以重新排序",
       "moveLeft": "左移",

@@ -26,7 +26,7 @@
     "examplesLabel": "Примеры тем",
     "examplePython": "Python с нуля",
     "exampleFourier": "Преобразование Фурье на простых примерах",
-    "slogan": "Generative Learning in Multi-Agent Interactive Classroom",
+    "slogan": "Загрузите конспекты — получите живой урок.",
     "greetingWithName": "Привет, {{name}}"
   },
   "toolbar": {
@@ -674,7 +674,7 @@
     "timeline": {
       "title": "Сценарий закадрового текста",
       "regenAllTts": "Сгенерировать всю озвучку заново",
-      "emptyHint": "Перетащите действия на ось, чтобы начать, или позвольте MAIC Agent сгенерировать закадровый текст.",
+      "emptyHint": "Перетащите действия на ось, чтобы начать, или позвольте Eureka Agent сгенерировать закадровый текст.",
       "speechPlaceholder": "Введите эту реплику…",
       "reorder": "Перетащите для изменения порядка",
       "moveLeft": "Влево",

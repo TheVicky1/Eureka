@@ -65,6 +65,10 @@ import { toast } from 'sonner';
 // The workspace's visual layer. Imported HERE rather than from `globals.css`
 // so it lands in this route's CSS chunk only — `/` must not receive it.
 import '../workspace-shell.css';
+// The green-board theme for the home, course-library and knowledge-base views.
+// After workspace-shell.css on purpose: it wins same-specificity rules by order.
+import '../workspace-board.css';
+import { ChalkboardLedge } from './ChalkFilters';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { useHomeDiscovery, type HomeDiscoveryState } from '@/lib/hooks/use-home-discovery';
 import {
@@ -2003,6 +2007,12 @@ function WorkspaceShellController({ initialPanes }: { readonly initialPanes: Wor
   const homeKeyboardOpen =
     render.home && viewport?.scale === 1 && window.innerHeight - viewport.height > 100;
 
+  // The home page and the library views are drawn as a green chalkboard
+  // (workspace-board.css). `dark` makes every component in the shell render its
+  // dark variant; a chat or a classroom takes the class off again.
+  const boardTheme =
+    render.home || render.view === WORKSPACE_COURSES_VIEW || render.view === WORKSPACE_LIBRARY_VIEW;
+
   return (
     <div
       ref={rootRef}
@@ -2018,7 +2028,7 @@ function WorkspaceShellController({ initialPanes }: { readonly initialPanes: Wor
       data-ws-pane-steady={paneSteady || undefined}
       // A column, so the phone's bar (`md:hidden`) sits over the panes; the panes
       // keep their own row underneath, exactly as before on wider screens.
-      className="ws-root flex h-[100dvh] w-full flex-col overflow-hidden"
+      className={`ws-root relative flex h-[100dvh] w-full flex-col overflow-hidden${boardTheme ? ' dark ws-board' : ''}`}
       // The default only — the persisted width is applied to this same
       // variable in a layout effect, so server and client markup agree.
       style={
@@ -2328,6 +2338,7 @@ function WorkspaceShellController({ initialPanes }: { readonly initialPanes: Wor
           />
         ) : null}
       </div>
+      {boardTheme ? <ChalkboardLedge /> : null}
     </div>
   );
 }
