@@ -17,8 +17,8 @@
   "dependencies": {
     "@hono/node-server": "^1.13.7",
     "@hyperframes/producer": "^0.7.107",
-    "@eureka/dsl": "0.11.3",
-    "@eureka/renderer": "0.1.14",
+    "@eureka/dsl": "file:../packages/@eureka/dsl",
+    "@eureka/renderer": "file:../packages/@eureka/renderer",
     "echarts": "^6.0.0",
     "es-module-lexer": "^2.0.0",
     "esbuild": "0.28.1",
