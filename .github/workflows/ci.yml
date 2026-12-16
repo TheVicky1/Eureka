@@ -67,11 +67,34 @@ jobs:
           /tmp/actionlint -color
 
   # ---------------------------------------------------------------------------
-  # 2. Formatting, lint, types, i18n keys
+  # 2. Detect available workspace layers (for staged/stacked PRs)
+  # ---------------------------------------------------------------------------
+  detect:
+    name: Detect Workspace Layers
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      has_packages: ${{ steps.check.outputs.has_packages }}
+      has_app: ${{ steps.check.outputs.has_app }}
+      has_tests: ${{ steps.check.outputs.has_tests }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check directories
+        id: check
+        run: |
+          [ -d packages/@eureka/storage ] && [ -d lib/pbl ] && echo "has_packages=true" >> "$GITHUB_OUTPUT" || echo "has_packages=false" >> "$GITHUB_OUTPUT"
+          [ -f app/layout.tsx ] && echo "has_app=true" >> "$GITHUB_OUTPUT" || echo "has_app=false" >> "$GITHUB_OUTPUT"
+          [ -d tests ] && echo "has_tests=true" >> "$GITHUB_OUTPUT" || echo "has_tests=false" >> "$GITHUB_OUTPUT"
+
+  # ---------------------------------------------------------------------------
+  # 3. Formatting, lint, types, i18n keys
   # ---------------------------------------------------------------------------
   lint:
     name: Lint & Typecheck
-    if: hashFiles('app/layout.tsx') != '' && hashFiles('tests/**/*.test.ts') != ''
+    needs: detect
+    if: needs.detect.outputs.has_app == 'true' && needs.detect.outputs.has_tests == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -106,7 +129,8 @@ jobs:
   # ---------------------------------------------------------------------------
   unit:
     name: Unit Tests (${{ matrix.shard }}/4)
-    if: hashFiles('app/layout.tsx') != '' && hashFiles('tests/**/*.test.ts') != ''
+    needs: detect
+    if: needs.detect.outputs.has_app == 'true' && needs.detect.outputs.has_tests == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -131,7 +155,8 @@ jobs:
 
   package-tests:
     name: Unit Tests (packages)
-    if: hashFiles('packages/@eureka/*/package.json') != ''
+    needs: detect
+    if: needs.detect.outputs.has_packages == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -157,7 +182,8 @@ jobs:
   # ---------------------------------------------------------------------------
   build:
     name: Build
-    if: hashFiles('app/layout.tsx') != ''
+    needs: detect
+    if: needs.detect.outputs.has_app == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -188,6 +214,7 @@ jobs:
     name: CI Gate
     needs:
       - repo-hygiene
+      - detect
       - lint
       - unit
       - package-tests
