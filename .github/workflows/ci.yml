@@ -84,7 +84,7 @@ jobs:
       - name: Check directories
         id: check
         run: |
-          [ -d packages/@eureka/storage ] && [ -d packages/@eureka/generation ] && echo "has_packages=true" >> "$GITHUB_OUTPUT" || echo "has_packages=false" >> "$GITHUB_OUTPUT"
+          [ -d packages/@eureka/storage ] && [ -d lib/pbl ] && echo "has_packages=true" >> "$GITHUB_OUTPUT" || echo "has_packages=false" >> "$GITHUB_OUTPUT"
           [ -f app/layout.tsx ] && echo "has_app=true" >> "$GITHUB_OUTPUT" || echo "has_app=false" >> "$GITHUB_OUTPUT"
           [ -d tests ] && echo "has_tests=true" >> "$GITHUB_OUTPUT" || echo "has_tests=false" >> "$GITHUB_OUTPUT"
 
