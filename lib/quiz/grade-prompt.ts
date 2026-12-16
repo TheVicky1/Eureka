@@ -101,7 +101,8 @@ export function parseGradeResponse(text: string, points: number): GradeResult | 
   }
   if (!parsed || typeof parsed !== 'object') return null;
   const { score, comment } = parsed as { score?: unknown; comment?: unknown };
-  const numeric = typeof score === 'number' ? score : typeof score === 'string' ? Number(score) : NaN;
+  const numeric =
+    typeof score === 'number' ? score : typeof score === 'string' ? Number(score) : NaN;
   if (!Number.isFinite(numeric)) return null;
   return {
     score: Math.max(0, Math.min(points, Math.round(numeric))),
