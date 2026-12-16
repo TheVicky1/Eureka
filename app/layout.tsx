@@ -4,6 +4,9 @@ import { identifyRequestDevice } from '@/lib/adaptive/request-device';
 import { cookies, headers } from 'next/headers';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
+import localFont from 'next/font/local';
+import { metadataBaseFor } from '@/lib/brand/metadata';
+import { DEFAULT_BRAND } from '@/lib/brand/brand-config';
 import './globals.css';
 import '@eureka/renderer/fonts.css';
 import 'animate.css';
@@ -19,23 +22,30 @@ import { WorkbenchShellExtensionsProvider } from '@/lib/workbench/shell-extensio
 import { loadLocaleResource } from '@/lib/i18n/load-resource';
 import { LOCALE_COOKIE, resolveRequestLocale } from '@/lib/i18n/resolve-locale';
 
-// The UI font is loaded from @fontsource's stylesheet rather than next/font,
-// because only the stylesheet carries the per-subset `unicode-range`
-// declarations. Pointing next/font at `inter-latin-wght-normal.woff2` loaded
-// exactly one subset, so every character outside Latin — Cyrillic for ru-RU,
-// tone-marked letters for vi-VN — fell back to an arbitrary OS font and
-// rendered in a different typeface mid-word.
-//
-// Declaring the other subset files as sibling faces of the same family does not
-// fix it either: faces with identical descriptors and no `unicode-range` do not
-// fall through per glyph, so the browser simply picks one.
-//
-// `--font-sans` moves to globals.css since the family no longer comes from
-// next/font's generated class.
+// Keep Inter available for persisted slide content and the editor's font picker.
+// Application chrome uses Geist through the semantic font tokens.
 import '@fontsource-variable/inter';
 // Every font the slide font picker offers, by the names it writes (see configs/font.ts),
 // on every page: a slide renders its picked font outside the editor too.
 import './slide-fonts';
+
+// Chalk lettering for the workbench's board theme (see the README beside the file).
+const brightChalk = localFont({
+  src: '../public/fonts/bright-chalk/BrightChalk.ttf',
+  variable: '--font-chalk',
+  display: 'swap',
+  preload: false,
+  fallback: ['Georgia', 'serif'],
+});
+
+const gelasio = localFont({
+  src: '../public/fonts/gelasio/Gelasio-Variable.ttf',
+  variable: '--font-gelasio',
+  weight: '400 700',
+  display: 'swap',
+  preload: false,
+  fallback: ['Georgia', 'serif'],
+});
 
 /**
  * Applies the dark theme before the first paint. `ThemeProvider` resolves the
@@ -51,13 +61,30 @@ const THEME_INIT_SCRIPT = `try{var t=localStorage.getItem('theme');if(t==='dark'
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: DEFAULT_BRAND.themeColor },
+    { media: '(prefers-color-scheme: dark)', color: '#0D1117' },
+  ],
 };
 
-export const metadata: Metadata = {
-  title: 'Eureka',
+const metadata: Metadata = {
+  title: { default: DEFAULT_BRAND.productName, template: `%s | ${DEFAULT_BRAND.productName}` },
+  applicationName: DEFAULT_BRAND.productName,
+  manifest: '/site.webmanifest',
+  openGraph: {
+    siteName: DEFAULT_BRAND.productName,
+    title: 'Eureka — Upload your notes. Get a live class.',
+    description: 'Turn your notes into an interactive classroom with AI teachers and classmates.',
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image' },
   description:
-    'The open-source AI interactive classroom. Upload a PDF to instantly generate an immersive, multi-agent learning experience.',
+    'Eureka turns your notes into a live, interactive classroom with AI teachers, classmates, quizzes and hands-on learning.',
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { ...metadata, metadataBase: metadataBaseFor(await headers()) };
+}
 
 export default async function RootLayout({
   children,
@@ -80,7 +107,7 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body
-        className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}
+        className={`${GeistSans.variable} ${GeistMono.variable} ${gelasio.variable} ${brightChalk.variable} antialiased`}
         suppressHydrationWarning
       >
         <AdaptiveProvider initialMobileLayout={initialMobileLayout}>
@@ -92,7 +119,10 @@ export default async function RootLayout({
                   deployment that adds rail entries, account menu items or an
                   account summary provides them here (see
                   `lib/workbench/shell-extensions.tsx`). */}
-              <WorkbenchShellExtensionsProvider>
+              {/* The bundled upstream tutorial carries another product's screenshots and
+                  recorded narration. Do not seed it into new Eureka libraries. Existing
+                  owner courses remain untouched. */}
+              <WorkbenchShellExtensionsProvider value={{ guideCourse: false }}>
                 <AccessCodeGuard>{children}</AccessCodeGuard>
               </WorkbenchShellExtensionsProvider>
               <Toaster position="top-center" />

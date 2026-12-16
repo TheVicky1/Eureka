@@ -1,0 +1,71 @@
+# Run Eureka locally to try it out: the app and its PostgreSQL, nothing else.
+#
+#   docker compose -f docker-compose.preview.yml up --build
+#   -> http://127.0.0.1:3000
+#
+#   docker compose -f docker-compose.preview.yml down      # stop, keep data
+#   docker compose -f docker-compose.preview.yml down -v   # stop, wipe data
+#
+# Unlike docker-compose.yml this starts without a .env.local file (model keys
+# are optional: add a .env.local next to this file to configure providers, see
+# .env.example) and builds with the workbench dashboard enabled. It uses the
+# same Dockerfile, so the image is identical apart from that build flag.
+# An optional .env.local needs Docker Compose v2.24 or newer.
+#
+# The first build installs dependencies and compiles the app: expect several
+# minutes and a few GB of free RAM.
+name: eureka-preview
+
+services:
+  eureka:
+    build:
+      context: .
+      args:
+        # Compiled into the browser bundle: true shows the workbench dashboard
+        # as the home screen, false the classic home.
+        - NEXT_PUBLIC_WORKBENCH_ENABLED=${NEXT_PUBLIC_WORKBENCH_ENABLED:-true}
+        - ALPINE_MIRROR=${ALPINE_MIRROR:-}
+        - NPM_REGISTRY=${NPM_REGISTRY:-}
+    # Loopback only: the default single-user mode serves one shared library to
+    # whoever reaches the port, so keep it on this machine.
+    ports:
+      - '127.0.0.1:${EUREKA_PORT:-3000}:3000'
+    env_file:
+      # Defaults (bundled DATABASE_URL, single-user owner); .env.local is read
+      # after it, so anything set there wins.
+      - docker-compose.defaults.env
+      - path: .env.local
+        required: false
+    environment:
+      - EUREKA_PUBLISH_ADDRESS=127.0.0.1
+      # The workbench dashboard needs both this and NEXT_PUBLIC_WORKBENCH_ENABLED
+      # (build arg above) plus DATABASE_URL; without it `/` serves the classic home.
+      - EUREKA_AGENT_RUNTIME_ENABLED=true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - eureka-data:/app/data
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+  postgres:
+    image: postgres:16
+    environment:
+      - POSTGRES_DB=eureka
+      - POSTGRES_USER=eureka
+      # Must match the password in DATABASE_URL (docker-compose.defaults.env).
+      - POSTGRES_PASSWORD=${PERSISTENCE_POSTGRES_PASSWORD:-eureka-dev}
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U eureka -d eureka']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    volumes:
+      - eureka-postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  eureka-data:
+  eureka-postgres:

@@ -22,6 +22,7 @@ import { Dialog as DialogPrimitive } from 'radix-ui';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { useBrand } from '@/lib/brand/brand-context';
 import { useMediaQuery } from '@/lib/hooks/use-media-query';
+import { ChalkWordmark } from './ChalkFilters';
 
 /** Tailwind's `md`: from here up the rail is on screen and the sheet has no job. */
 const DESKTOP_QUERY = '(min-width: 768px)';
@@ -66,12 +67,26 @@ export function WorkspaceMobileBar({
           }}
           className="ws-home inline-flex h-11 min-w-0 items-center px-1"
         >
-          <img
-            src={isHome ? brand.markSrc : brand.logoSrc}
-            alt=""
-            aria-hidden="true"
-            className={isHome ? 'size-[22px]' : 'ws-wordmark h-[22px] w-auto max-w-[128px]'}
-          />
+          {isHome ? (
+            <span className="ws-brand-mark-tile">
+              <img
+                src={brand.markSrc}
+                alt=""
+                aria-hidden="true"
+                className="ws-brand-mark-img object-contain"
+              />
+            </span>
+          ) : (
+            <>
+              <ChalkWordmark variant="rail" label={brand.productName} className="ws-only-board" />
+              <img
+                src={brand.logoSrc}
+                alt=""
+                aria-hidden="true"
+                className="ws-wordmark ws-hide-on-board h-[22px] w-auto max-w-[128px]"
+              />
+            </>
+          )}
         </a>
         <button
           type="button"

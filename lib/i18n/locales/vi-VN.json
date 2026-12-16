@@ -26,7 +26,7 @@
     "examplesLabel": "Thử một chủ đề",
     "examplePython": "Học Python từ đầu",
     "exampleFourier": "Hiểu biến đổi Fourier qua ví dụ trực quan",
-    "slogan": "Học tập sinh tạo trong lớp học tương tác đa tác nhân",
+    "slogan": "Tải ghi chú lên. Nhận ngay một lớp học trực tiếp.",
     "greetingWithName": "Chào {{name}}"
   },
   "toolbar": {
@@ -674,7 +674,7 @@
     "timeline": {
       "title": "Kịch bản lời giảng",
       "regenAllTts": "Tạo lại toàn bộ giọng đọc",
-      "emptyHint": "Kéo các hành động lên trục để bắt đầu, hoặc để MAIC Agent tự viết lời giảng.",
+      "emptyHint": "Kéo các hành động lên trục để bắt đầu, hoặc để Eureka Agent tự viết lời giảng.",
       "speechPlaceholder": "Nhập câu giảng này…",
       "reorder": "Kéo để sắp xếp lại",
       "moveLeft": "Chuyển sang trái",
