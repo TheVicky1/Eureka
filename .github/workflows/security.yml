@@ -29,10 +29,14 @@ jobs:
         with:
           fetch-depth: 0
 
+      # .github/trufflehog-exclude.txt lists files whose "secrets" are documented
+      # placeholder credentials (example connection strings in docs,
+      # *.example / *.invalid endpoints in tests). Never add a path there to
+      # silence a real key: revoke the key instead.
       - name: Scan for leaked secrets
         uses: trufflesecurity/trufflehog@main
         with:
-          extra_args: --results=verified,unknown
+          extra_args: --results=verified,unknown --exclude-paths=.github/trufflehog-exclude.txt
 
   codeql:
     name: CodeQL (Actions)

@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   # ---------------------------------------------------------------------------
-  # 1. Validate YAML & repository hygiene (always runs)
+  # 1. Repository hygiene: YAML, conflict markers, workflow lint
   # ---------------------------------------------------------------------------
   repo-hygiene:
     name: Repo & Workflow Hygiene
@@ -33,18 +33,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate all YAML files
+      - name: Validate all tracked YAML files
         run: |
           python3 -m pip install --quiet pyyaml
           python3 - <<'EOF'
-          import pathlib, sys, yaml
+          import subprocess, sys, yaml
 
+          files = subprocess.check_output(["git", "ls-files", "*.yml", "*.yaml"], text=True).split()
           errors = 0
-          for path in sorted(pathlib.Path(".").rglob("*.y*ml")):
-              if ".git" in path.parts:
-                  continue
+          for path in files:
               try:
-                  with path.open("r", encoding="utf-8") as f:
+                  with open(path, encoding="utf-8") as f:
                       list(yaml.safe_load_all(f))
                   print(f"OK: {path}")
               except Exception as exc:
@@ -68,193 +67,170 @@ jobs:
           /tmp/actionlint -color
 
   # ---------------------------------------------------------------------------
-  # 2. Detect active tech stack(s) so CI works cleanly from day 1
+  # 2. Detect available workspace layers (for staged/stacked PRs)
   # ---------------------------------------------------------------------------
-  detect-stack:
-    name: Detect Tech Stack
+  detect:
+    name: Detect Workspace Layers
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      has_node: ${{ steps.detect.outputs.has_node }}
-      has_python: ${{ steps.detect.outputs.has_python }}
-      has_go: ${{ steps.detect.outputs.has_go }}
-      has_docker: ${{ steps.detect.outputs.has_docker }}
+      has_packages: ${{ steps.check.outputs.has_packages }}
+      has_app: ${{ steps.check.outputs.has_app }}
+      has_tests: ${{ steps.check.outputs.has_tests }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Detect project files
-        id: detect
+      - name: Check directories
+        id: check
         run: |
-          has_file() { [ -f "$1" ] && echo "true" || echo "false"; }
-
-          echo "has_node=$(has_file package.json)" >> "$GITHUB_OUTPUT"
-          if [ -f pyproject.toml ] || [ -f requirements.txt ]; then
-            echo "has_python=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_python=false" >> "$GITHUB_OUTPUT"
-          fi
-          echo "has_go=$(has_file go.mod)" >> "$GITHUB_OUTPUT"
-          echo "has_docker=$(has_file Dockerfile)" >> "$GITHUB_OUTPUT"
+          [ -d packages/@eureka ] && echo "has_packages=true" >> "$GITHUB_OUTPUT" || echo "has_packages=false" >> "$GITHUB_OUTPUT"
+          [ -f app/layout.tsx ] && echo "has_app=true" >> "$GITHUB_OUTPUT" || echo "has_app=false" >> "$GITHUB_OUTPUT"
+          [ -d tests ] && echo "has_tests=true" >> "$GITHUB_OUTPUT" || echo "has_tests=false" >> "$GITHUB_OUTPUT"
 
   # ---------------------------------------------------------------------------
-  # 3. Stack-specific CI jobs (auto-activate when stack files are added)
+  # 3. Formatting, lint, types, i18n keys
   # ---------------------------------------------------------------------------
-  node-ci:
-    name: Node.js CI
-    needs: detect-stack
-    if: needs.detect-stack.outputs.has_node == 'true'
+  lint:
+    name: Lint & Typecheck
+    needs: detect
+    if: needs.detect.outputs.has_app == 'true' && needs.detect.outputs.has_tests == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      # Real install (postinstall included), so a broken package build fails here.
+      - name: Set up workspace
+        uses: ./.github/actions/setup-workspace
         with:
-          node-version: "22"
-          cache: "npm"
+          build-cache: "false"
 
-      - name: Install dependencies
+      # The root tsc reaches tests that load render-service sources.
+      - name: Install render-service dependencies
+        working-directory: render-service
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+        run: npm ci
+
+      - name: Prettier, ESLint, TypeScript, i18n
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
+          scripts/ci-run-parallel.sh \
+            'prettier' 'pnpm check' \
+            'eslint' 'pnpm lint' \
+            'tsc' 'npx tsc --noEmit' \
+            'i18n' 'pnpm check:i18n-keys'
 
-      - name: Run lint (if defined)
-        run: npm run lint --if-present
+  # ---------------------------------------------------------------------------
+  # 3. Unit tests, split over 4 runners (the suite is ~10 min serial)
+  # ---------------------------------------------------------------------------
+  unit:
+    name: Unit Tests (${{ matrix.shard }}/4)
+    needs: detect
+    if: needs.detect.outputs.has_app == 'true' && needs.detect.outputs.has_tests == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Run typecheck (if defined)
-        run: npm run typecheck --if-present
+      - name: Set up workspace
+        uses: ./.github/actions/setup-workspace
 
-      - name: Run tests (if defined)
-        run: npm test --if-present
+      - name: Install render-service test dependencies
+        working-directory: render-service
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+        run: npm ci
 
-      - name: Run build (if defined)
-        run: npm run build --if-present
+      - name: Unit tests
+        run: pnpm exec vitest run --shard=${{ matrix.shard }}/4
 
-  python-ci:
-    name: Python CI
-    needs: detect-stack
-    if: needs.detect-stack.outputs.has_python == 'true'
+  package-tests:
+    name: Unit Tests (packages)
+    needs: detect
+    if: needs.detect.outputs.has_packages == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: "pip"
+      - name: Set up workspace
+        uses: ./.github/actions/setup-workspace
 
-      - name: Install dependencies
+      - name: Package tests
         run: |
-          python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then
-            pip install -r requirements.txt
-          elif [ -f pyproject.toml ]; then
-            pip install -e ".[dev]" || pip install -e .
-          fi
-          pip install ruff pytest
+          set -euo pipefail
+          for pkg in importer geometry dsl renderer editor generation storage; do
+            if [ -d "packages/@eureka/$pkg" ]; then
+              echo "::group::@eureka/$pkg"
+              pnpm --filter "@eureka/$pkg" test
+              echo "::endgroup::"
+            fi
+          done
 
-      - name: Lint & format check (Ruff)
-        run: |
-          ruff check .
-          ruff format --check .
-
-      - name: Run tests (Pytest)
-        run: |
-          if find . -maxdepth 3 \( -name "test_*.py" -o -name "*_test.py" \) | grep -q .; then
-            pytest
-          else
-            echo "No test files found yet — skipping pytest."
-          fi
-
-  go-ci:
-    name: Go CI
-    needs: detect-stack
-    if: needs.detect-stack.outputs.has_go == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Go
-        uses: actions/setup-go@v5
-        with:
-          go-version-file: "go.mod"
-          cache: true
-
-      - name: Vet & Test
-        run: |
-          go vet ./...
-          go test -race -cover ./...
-
-      - name: Build
-        run: go build ./...
-
-  docker-check:
-    name: Docker Build Check
-    needs: detect-stack
-    if: needs.detect-stack.outputs.has_docker == 'true'
+  # ---------------------------------------------------------------------------
+  # 4. Production build (no real secrets: the build reads none)
+  # ---------------------------------------------------------------------------
+  build:
+    name: Build
+    needs: detect
+    if: needs.detect.outputs.has_app == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+      - name: Set up workspace
+        uses: ./.github/actions/setup-workspace
 
-      - name: Build image (no push)
-        uses: docker/build-push-action@v6
+      - name: Cache Next.js build
+        uses: actions/cache@v4
         with:
-          context: .
-          push: false
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          path: .next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+
+      # next build type-checks the whole app, which needs more than the default heap.
+      - name: Next.js build
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: pnpm build
 
   # ---------------------------------------------------------------------------
-  # 4. Single Required Status Check Gate for Branch Rulesets
+  # 5. Single required status check for the branch ruleset
   # ---------------------------------------------------------------------------
   ci-gate:
     name: CI Gate
     needs:
       - repo-hygiene
-      - detect-stack
-      - node-ci
-      - python-ci
-      - go-ci
-      - docker-check
+      - detect
+      - lint
+      - unit
+      - package-tests
+      - build
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Verify all required jobs succeeded
         env:
-          HYGIENE_RESULT: ${{ needs.repo-hygiene.result }}
-          DETECT_RESULT: ${{ needs.detect-stack.result }}
-          NODE_RESULT: ${{ needs.node-ci.result }}
-          PYTHON_RESULT: ${{ needs.python-ci.result }}
-          GO_RESULT: ${{ needs.go-ci.result }}
-          DOCKER_RESULT: ${{ needs.docker-check.result }}
+          NEEDS: ${{ toJSON(needs) }}
         run: |
-          for job_result in \
-            "$HYGIENE_RESULT" \
-            "$DETECT_RESULT" \
-            "$NODE_RESULT" \
-            "$PYTHON_RESULT" \
-            "$GO_RESULT" \
-            "$DOCKER_RESULT"; do
-            if [ "$job_result" != "success" ] && [ "$job_result" != "skipped" ]; then
-              echo "::error::One or more CI jobs failed or were cancelled."
-              exit 1
-            fi
-          done
-          echo "All active CI checks passed!"
+          set -euo pipefail
+          printf '%s' "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          if printf '%s' "$NEEDS" | jq -e 'to_entries | any(.value.result != "success" and .value.result != "skipped")' >/dev/null; then
+            echo "::error::One or more CI jobs failed or were cancelled."
+            exit 1
+          fi
+          echo "All CI checks passed."
