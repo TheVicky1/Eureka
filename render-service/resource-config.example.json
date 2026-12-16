@@ -1,0 +1,16 @@
+{
+  "projectRoot": "/var/lib/eureka/renders",
+  "stateRoot": "/run/eureka-resource",
+  "owner": {
+    "workerUid": 1001,
+    "workerGid": 1001,
+    "cleanupTimeoutMs": 10000,
+    "taskPidsMax": 256,
+    "browserPath": "/opt/eureka/chrome/headless_shell",
+    "ffmpegPath": "/usr/bin/ffmpeg"
+  },
+  "task": {
+    "cpuMillis": 1000,
+    "memoryBytes": 805306368
+  }
+}
