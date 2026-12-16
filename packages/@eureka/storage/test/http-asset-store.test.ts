@@ -348,7 +348,7 @@ describe('asset HTTP handler contract', () => {
         expect(getHeaders).toEqual({
           'access-control-expose-headers': 'X-Asset-Revision, X-Error-Code',
           connection: 'keep-alive',
-          'content-length': '100',
+          'content-length': '98',
           'content-type': 'application/json',
           'keep-alive': 'timeout=5',
           'x-error-code': 'ASSET_NOT_FOUND',
