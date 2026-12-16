@@ -1,0 +1,15 @@
+Eureka
+Copyright (c) 2026 Eureka contributors
+
+Eureka is based on OpenMAIC (https://github.com/THU-MAIC/OpenMAIC),
+version 1.6.1, commit 0ec55e460d43a5d01d46735962ba140c31c108e2.
+Copyright (c) 2026 THU-MAIC. Licensed under the MIT License; the full text
+is in the LICENSE file.
+
+Eureka renames the product, packages and configuration from OpenMAIC to
+Eureka and adds its own features on top. Changes are recorded in the git
+history of this repository.
+
+Third-party packages vendored under packages/ keep their own licenses:
+mathml2omml (LGPL-3.0-or-later, packages/mathml2omml/LICENSE) and pptxgenjs
+(MIT, see packages/pptxgenjs/package.json).
