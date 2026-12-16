@@ -1338,12 +1338,12 @@
     "selectedAgents": "選択中のエージェント",
     "required": "必須",
     "agentNames": {
-      "default-1": "AI教師",
-      "default-2": "AIアシスタント",
-      "default-3": "ムードメーカー",
-      "default-4": "好奇心旺盛くん",
-      "default-5": "ノートの達人",
-      "default-6": "深く考える人"
+      "default-1": "先生",
+      "default-2": "質問役",
+      "default-3": "チャレンジャー",
+      "default-4": "ノート係",
+      "default-5": "ティーチングアシスタント",
+      "default-6": "思索家"
     },
     "agentRoles": {
       "teacher": "教師",
@@ -1351,12 +1351,12 @@
       "student": "生徒"
     },
     "agentDescriptions": {
-      "default-1": "明確で体系的な説明を行うメイン教師",
-      "default-2": "学習をサポートし、重要なポイントを明確にします",
-      "default-3": "ユーモアと活気を教室にもたらします",
-      "default-4": "いつも好奇心いっぱいで、理由や仕組みを聞きたがります",
-      "default-5": "授業のノートを丁寧に記録・整理します",
-      "default-6": "じっくり考え、物事の本質を探求します"
+      "default-1": "授業を進め、説明し、板書し、誤解を正す",
+      "default-2": "あなたが思いつかなかった質問をする",
+      "default-3": "よくある誤解をあえて口にし、授業で正してもらう",
+      "default-4": "各パートの要点をまとめる",
+      "default-5": "別の言い方や身近な例で説明する",
+      "default-6": "考えをつなぎ「もし〜なら」と問いかける"
     },
     "close": "閉じる",
     "providerNames": {

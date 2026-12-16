@@ -1338,12 +1338,12 @@
     "selectedAgents": "Các tác nhân đã chọn",
     "required": "Bắt buộc",
     "agentNames": {
-      "default-1": "Giảng viên AI",
-      "default-2": "Trợ giảng AI",
-      "default-3": "Cây hài của lớp",
-      "default-4": "Bạn tò mò",
-      "default-5": "Bạn ghi chép",
-      "default-6": "Bạn suy tư"
+      "default-1": "Giáo viên",
+      "default-2": "Người đặt câu hỏi",
+      "default-3": "Người phản biện",
+      "default-4": "Người ghi chép",
+      "default-5": "Trợ giảng",
+      "default-6": "Nhà tư duy"
     },
     "agentRoles": {
       "teacher": "Giảng viên",
@@ -1351,12 +1351,12 @@
       "student": "Sinh viên"
     },
     "agentDescriptions": {
-      "default-1": "Giảng viên chính, giảng rõ ràng và có hệ thống",
-      "default-2": "Hỗ trợ học tập và làm rõ các ý quan trọng",
-      "default-3": "Mang lại tiếng cười và không khí sôi nổi cho lớp",
-      "default-4": "Luôn tò mò, thích hỏi tại sao và như thế nào",
-      "default-5": "Chăm chỉ ghi chép và sắp xếp bài học",
-      "default-6": "Suy nghĩ sâu và tìm hiểu bản chất vấn đề"
+      "default-1": "Dẫn dắt bài học, giải thích, vẽ minh họa và sửa hiểu lầm",
+      "default-2": "Đặt câu hỏi mà bạn chưa nghĩ tới",
+      "default-3": "Nêu ra hiểu lầm phổ biến để được sửa ngay trong lớp",
+      "default-4": "Tóm tắt ý chính của từng phần",
+      "default-5": "Giải thích theo cách khác với ví dụ đời thường",
+      "default-6": "Kết nối các ý tưởng và hỏi nếu như"
     },
     "close": "Đóng",
     "providerNames": {

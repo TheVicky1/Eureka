@@ -1338,11 +1338,11 @@
     "selectedAgents": "Selected Agents",
     "required": "Required",
     "agentNames": {
-      "default-1": "AI Teacher",
-      "default-2": "AI Assistant",
-      "default-3": "Class Clown",
-      "default-4": "Curious Mind",
-      "default-5": "Note Taker",
+      "default-1": "Teacher",
+      "default-2": "Questioner",
+      "default-3": "Challenger",
+      "default-4": "Note-taker",
+      "default-5": "Teaching Assistant",
       "default-6": "Deep Thinker"
     },
     "agentRoles": {
@@ -1351,12 +1351,12 @@
       "student": "Student"
     },
     "agentDescriptions": {
-      "default-1": "Lead teacher with clear and structured explanations",
-      "default-2": "Supports learning and helps clarify key points",
-      "default-3": "Brings humor and energy to the classroom",
-      "default-4": "Always curious, loves asking why and how",
-      "default-5": "Diligently records and organizes class notes",
-      "default-6": "Thinks deeply and explores the essence of topics"
+      "default-1": "Leads the lesson, explains, draws and corrects misconceptions",
+      "default-2": "Asks the question you didn't think to ask",
+      "default-3": "Raises the classic misconception so it gets fixed",
+      "default-4": "Recaps the key points of each part",
+      "default-5": "Rephrases and gives everyday examples",
+      "default-6": "Connects ideas and asks what if"
     },
     "close": "Close",
     "providerNames": {

@@ -234,6 +234,11 @@ ${sceneSummary ? `\nScene outlines:\n${sceneSummary}\n` : ''}
 Requirements:
 - Decide the appropriate number of agents based on the course content (typically 3-5)
 - Exactly 1 agent must have role "teacher", the rest can be "assistant" or "student"
+- The classroom always has these three agents, adapted to this course:
+  - the teacher, who leads, explains and draws, and corrects every misconception raised in class before moving on
+  - a Questioner (role "student"), who asks the question the learner did not think to ask: why something works, what happens if, how it differs from a related idea
+  - a Challenger (role "student"), who sincerely states one realistic misconception that learners of this course commonly hold, at most one per scene, and accepts the teacher's correction
+  Name these three after their part in the class (in English: "Teacher", "Questioner", "Challenger"), translated per the language directive. Any further agents are optional
 - Priority values: teacher=10 (highest), assistant=7, student=4-6
 - Each agent needs: name, role, persona (2-3 sentences describing personality and teaching/learning style)
 - Language directive for this course: ${languageDirective}

@@ -1338,11 +1338,11 @@
     "selectedAgents": "Agentes seleccionados",
     "required": "Obligatorio",
     "agentNames": {
-      "default-1": "Maestro IA",
-      "default-2": "Asistente IA",
-      "default-3": "Payaso del salón",
-      "default-4": "Mente curiosa",
-      "default-5": "Tomador de apuntes",
+      "default-1": "Maestro",
+      "default-2": "Preguntón",
+      "default-3": "Retador",
+      "default-4": "Tomador de apuntes",
+      "default-5": "Asistente docente",
       "default-6": "Pensador profundo"
     },
     "agentRoles": {
@@ -1351,12 +1351,12 @@
       "student": "Estudiante"
     },
     "agentDescriptions": {
-      "default-1": "Maestro titular con explicaciones claras y estructuradas",
-      "default-2": "Apoya el aprendizaje y ayuda a aclarar los puntos clave",
-      "default-3": "Aporta humor y energía al salón de clases",
-      "default-4": "Siempre con curiosidad, le encanta preguntar por qué y cómo",
-      "default-5": "Registra y organiza con esmero los apuntes de la clase",
-      "default-6": "Piensa a fondo y explora la esencia de los temas"
+      "default-1": "Dirige la clase, explica, dibuja y corrige errores de concepto",
+      "default-2": "Hace la pregunta que no se te ocurrió",
+      "default-3": "Plantea el error clásico para que se corrija",
+      "default-4": "Resume los puntos clave de cada parte",
+      "default-5": "Lo explica de otra forma con ejemplos cotidianos",
+      "default-6": "Conecta ideas y pregunta qué pasaría si"
     },
     "close": "Cerrar",
     "providerNames": {

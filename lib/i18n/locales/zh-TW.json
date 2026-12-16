@@ -1338,12 +1338,12 @@
     "selectedAgents": "選中的智能體",
     "required": "必選",
     "agentNames": {
-      "default-1": "AI教師",
-      "default-2": "AI助教",
-      "default-3": "活潑同學",
-      "default-4": "好奇寶寶",
-      "default-5": "記錄員",
-      "default-6": "深思同學"
+      "default-1": "老師",
+      "default-2": "提問者",
+      "default-3": "質疑者",
+      "default-4": "筆記員",
+      "default-5": "助教",
+      "default-6": "思考者"
     },
     "agentRoles": {
       "teacher": "教師",
@@ -1351,12 +1351,12 @@
       "student": "學生"
     },
     "agentDescriptions": {
-      "default-1": "主講教師，清晰有條理地講解知識",
-      "default-2": "輔助講解，幫助同學理解重點",
-      "default-3": "活躍氣氛，用幽默讓課堂更有趣",
-      "default-4": "充滿好奇心，總愛追問為什麼",
-      "default-5": "認真記錄，整理課堂重點筆記",
-      "default-6": "深入思考，喜歡探討問題本質"
+      "default-1": "主講課程，講解、板書並糾正誤解",
+      "default-2": "提出你沒想到要問的問題",
+      "default-3": "說出常見誤解，讓它在課堂上被糾正",
+      "default-4": "總結每部分的重點",
+      "default-5": "換個說法講解，舉生活中的例子",
+      "default-6": "連結不同概念，追問「如果……會怎樣」"
     },
     "close": "關閉",
     "providerNames": {
