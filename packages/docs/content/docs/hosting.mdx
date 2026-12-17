@@ -333,8 +333,8 @@ never stop the server.
 
 ## Agent workbench and runtime
 
-The workbench is a course-building surface that, once enabled, is the home
-page itself (the classic home is used while it is off). Its collapsible
+The workbench is a course-building surface and is the home page itself; its
+agent features need the build-time entry point and server runtime below. Its collapsible
 navigation rail, conversation pane, and tabbed classroom pane share `/api/agent/*` control-plane routes and an in-process session runner.
 It is off by default. Enable its build-time entry point and the server runtime;
 it uses the same PostgreSQL connection as the rest of the app:
