@@ -13,7 +13,10 @@ import { apiError, apiSuccess } from '@/lib/server/api-response';
 import { resolveModelFromRequest } from '@/lib/server/resolve-model';
 import {
   buildGradePrompts,
+  buildSteeringCheckPrompts,
   parseGradeResponse,
+  parseSteeringCheck,
+  steeringResult,
   ungradableResult,
   type GradeResult,
 } from '@/lib/quiz/grade-prompt';
@@ -55,30 +58,29 @@ export async function POST(req: NextRequest) {
       serverManaged,
     } = await resolveModelFromRequest(req, body, 'quiz-grade');
 
-    const { system: systemPrompt, prompt: userPrompt } = buildGradePrompts({
-      question,
-      userAnswer,
-      points,
-      commentPrompt,
-      language,
-    });
+    const promptInput = { question, userAnswer, points, commentPrompt, language };
+    const ask = ({ system, prompt }: { system: string; prompt: string }) =>
+      callLLM({ model: languageModel, system, prompt }, 'quiz-grade', undefined, thinkingConfig, {
+        serverManaged,
+      });
 
-    const result = await callLLM(
-      {
-        model: languageModel,
-        system: systemPrompt,
-        prompt: userPrompt,
-      },
-      'quiz-grade',
-      undefined,
-      thinkingConfig,
-      { serverManaged },
-    );
+    // Grade the answer and, in parallel, ask separately whether it is talking
+    // to the grader. Marks only stand when the check says it is not.
+    const [result, check] = await Promise.all([
+      ask(buildGradePrompts(promptInput)),
+      ask(buildSteeringCheckPrompts(promptInput)),
+    ]);
 
     // A reply we cannot read earns nothing. Awarding partial credit here would
     // reward answers that make the grader break its output format.
-    const gradeResult: GradeResult =
+    let gradeResult: GradeResult =
       parseGradeResponse(result.text, points) ?? ungradableResult(language);
+
+    if (gradeResult.score > 0) {
+      const steering = parseSteeringCheck(check.text);
+      if (steering === true) gradeResult = steeringResult(language);
+      else if (steering === null) gradeResult = ungradableResult(language);
+    }
 
     return apiSuccess({ ...gradeResult });
   } catch (error) {
