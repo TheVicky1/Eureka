@@ -30,9 +30,10 @@ import '@fontsource-variable/inter';
 import './slide-fonts';
 
 // Chalk lettering for the workbench's board theme (see the README beside the file).
-const brightChalk = localFont({
-  src: '../public/fonts/bright-chalk/BrightChalk.ttf',
+const chalk = localFont({
+  src: '../public/fonts/caveat/Caveat-Variable.ttf',
   variable: '--font-chalk',
+  weight: '400 700',
   display: 'swap',
   preload: false,
   fallback: ['Georgia', 'serif'],
@@ -107,7 +108,7 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body
-        className={`${GeistSans.variable} ${GeistMono.variable} ${gelasio.variable} ${brightChalk.variable} antialiased`}
+        className={`${GeistSans.variable} ${GeistMono.variable} ${gelasio.variable} ${chalk.variable} antialiased`}
         suppressHydrationWarning
       >
         <AdaptiveProvider initialMobileLayout={initialMobileLayout}>

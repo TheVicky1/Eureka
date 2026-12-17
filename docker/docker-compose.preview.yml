@@ -1,13 +1,13 @@
 # Run Eureka locally to try it out: the app and its PostgreSQL, nothing else.
 #
-#   docker compose -f docker-compose.preview.yml up --build
+#   docker compose -f docker/docker-compose.preview.yml up --build
 #   -> http://127.0.0.1:3000
 #
-#   docker compose -f docker-compose.preview.yml down      # stop, keep data
-#   docker compose -f docker-compose.preview.yml down -v   # stop, wipe data
+#   docker compose -f docker/docker-compose.preview.yml down      # stop, keep data
+#   docker compose -f docker/docker-compose.preview.yml down -v   # stop, wipe data
 #
 # Unlike docker-compose.yml this starts without a .env.local file (model keys
-# are optional: add a .env.local next to this file to configure providers, see
+# are optional: add a .env.local in the repo root to configure providers, see
 # .env.example) and builds with the workbench dashboard enabled. It uses the
 # same Dockerfile, so the image is identical apart from that build flag.
 # An optional .env.local needs Docker Compose v2.24 or newer.
@@ -19,7 +19,8 @@ name: eureka-preview
 services:
   eureka:
     build:
-      context: .
+      context: ..
+      dockerfile: docker/Dockerfile
       args:
         # Compiled into the browser bundle: true shows the workbench dashboard
         # as the home screen, false the classic home.
@@ -34,7 +35,7 @@ services:
       # Defaults (bundled DATABASE_URL, single-user owner); .env.local is read
       # after it, so anything set there wins.
       - docker-compose.defaults.env
-      - path: .env.local
+      - path: ../.env.local
         required: false
     environment:
       - EUREKA_PUBLISH_ADDRESS=127.0.0.1
