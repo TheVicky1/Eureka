@@ -1,42 +1,23 @@
 'use client';
 
 /**
- * The workspace's resting surface: the product lockup, the composer, and the
- * featured feed under it.
- *
- * The surface is one continuous column with a hinge in it. Lockup and composer
- * are centred in the first viewport with nothing beside them; the discover feed
- * follows, lifted just far enough that its section head and the top of its
- * first card row cross the fold. Packing the whole feed into the first screen
- * was an earlier round, and it made the front door of the product read as a
- * page with a search box at the top rather than as an invitation to type;
- * banishing it a full screen down was the round after that, and it made the
- * feed read as an unrelated second page. The overlap is the middle answer.
- *
- * It fills the main column only when nothing is open — a conversation or a
- * course takes its place, because a home page behind a working session is a
- * page nobody reads. Discovery runs in `discover-only` mode: folders, courses
- * and sessions are managed in the navigation tree, never twice on one screen.
- *
- * The hero is the CLASSIC home's hero, not a composed one: the horizontal
- * logo, the tagline and the GitHub link, sized for a column that is narrower
- * than a full page but not shrunk out of the page's weight class.
- *
- * Under the composer, a host may add a section of its own (a featured-course
- * strip, say) through `WorkbenchShellExtensions.homeSection`. Upstream has no
- * feed of other people's courses, so by default nothing follows the composer.
+ * The workspace's resting surface: the chalk-lettered product lockup,
+ * editorial tagline, sculpted Liquid Glass composer, quick classroom starters,
+ * and any host feed.
  */
 
-import { useEffect, useState } from 'react';
-import { Github, Star } from 'lucide-react';
+import { useCallback, useState } from 'react';
+import { Sparkles } from 'lucide-react';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { useWorkbenchShellExtensions } from '@/lib/workbench/shell-extensions';
-import { EUREKA_GITHUB_URL } from '@/lib/workbench/shell-links';
-import { GITHUB_STARS_ENDPOINT, formatStarCount } from '@/lib/workbench/github-stars';
 import { useBrand, useIsDesktop } from '@/lib/brand/brand-context';
+import { nextPromptSeedKey } from '@/lib/workbench/prompt-seed';
 import { ProLaunchPanel, type PromptSeed } from '@/components/workbench/ProLaunchPanel';
 import type { CourseMentionSource } from '@/lib/workbench/course-mention';
 import type { MaterialSeed } from '@/components/workbench/compose-extras';
+import { ChalkWordmark } from './ChalkDecor';
+
+const STARTER_KEYS = ['sky', 'interest', 'teach'] as const;
 
 export function WorkspaceHome({
   composerReset,
@@ -49,18 +30,11 @@ export function WorkspaceHome({
   onPromptSeedConsumed,
 }: {
   readonly composerReset: number;
-  /**
-   * What the composer's `@` picker may name. The shell already has this list
-   * (the rail renders it), so it is handed down rather than fetched again here.
-   */
   readonly courseOptions: readonly CourseMentionSource[];
   readonly onOpenSession: (sessionId: string) => void;
-  /** The composer's conversation exists, but home was left meanwhile. */
   readonly onOpenSessionAfterLeaving: (sessionId: string) => void;
-  /** A knowledge base hand-over, passed through to the composer. */
   readonly materialSeed?: MaterialSeed | null;
   readonly onMaterialSeedConsumed?: (key: number) => void;
-  /** An example picked in the first-run tour, put in (or sent from) the composer. */
   readonly promptSeed?: PromptSeed | null;
   readonly onPromptSeedConsumed?: (key: number) => void;
 }) {
@@ -68,6 +42,16 @@ export function WorkspaceHome({
   const brand = useBrand();
   const isDesktop = useIsDesktop();
   const { homeSection } = useWorkbenchShellExtensions();
+  const [starterSeed, setStarterSeed] = useState<PromptSeed | null>(null);
+
+  const activeSeed = promptSeed ?? starterSeed;
+  const handleSeedConsumed = useCallback(
+    (key: number) => {
+      setStarterSeed((current) => (current?.key === key ? null : current));
+      onPromptSeedConsumed?.(key);
+    },
+    [onPromptSeedConsumed],
+  );
 
   return (
     <main
@@ -75,29 +59,22 @@ export function WorkspaceHome({
       aria-label={t('workspace.homeAria')}
       className="ws-canvas relative flex min-w-0 flex-1 flex-col overflow-y-auto"
     >
-      {/* One column, not two. The discover feed used to run to 1180px under a
-          720px composer — 230px of extra card on each side, which is what made
-          the page bottom-heavy however the hero was sized. The outer column is
-          now 980px (900px of content at `lg`), the composer 760px inside it,
-          so the feed breathes 70px per side rather than a third of a screen. */}
-      <div className="mx-auto w-full max-w-[980px] px-5 pb-24 sm:px-8 lg:px-10">
-        {/* Beat zero, and the rule the whole surface hangs on: hero + composer
-            own the first screen and sit optically centred in it, the way a
-            product whose front door is a text field should. This block stays
-            one viewport tall (`.ws-home-first`) whatever the feed under it
-            does — the feed rises INTO the fold with a negative margin of its
-            own, so the centring here is never renegotiated. */}
+      <div className="relative z-[1] mx-auto w-full max-w-[980px] px-5 pb-24 sm:px-8 lg:px-10">
         <section
           className="ws-home-first relative mx-auto w-full max-w-[760px]"
           data-testid="pro-workspace-first-screen"
         >
-          {/* Beat one: the lockup. */}
-          <div className="ws-enter ws-d1 flex flex-col items-center">
+          {/* Beat one: chalk wordmark + editorial Gelasio serif tagline. */}
+          <div className="ws-enter ws-d1 flex flex-col items-center text-center">
             <div className="relative w-fit" data-testid="pro-workspace-hero-lockup">
+              <ChalkWordmark
+                variant="hero"
+                label={brand.productName}
+                testId="pro-workspace-hero-logo"
+                className="ws-only-board"
+              />
               {isDesktop && !brand.logoHasWordmark ? (
-                // A brand whose mark carries no wordmark gets the product name
-                // beside it, exactly as the classic hero does.
-                <div className="flex items-center gap-3">
+                <div className="ws-hide-on-board flex items-center gap-3">
                   <img src={brand.markSrc} alt={brand.productName} className="size-11 md:size-14" />
                   <span
                     className="text-xl font-semibold tracking-tight md:text-2xl"
@@ -110,39 +87,23 @@ export function WorkspaceHome({
                 <img
                   src={brand.logoSrc}
                   alt={brand.productName}
-                  data-testid="pro-workspace-hero-logo"
-                  className="ws-hero-logo ws-wordmark"
+                  className="ws-hero-logo ws-wordmark ws-hide-on-board"
                 />
               )}
             </div>
 
-            <div className="mt-3.5 flex flex-col items-center justify-center gap-3 md:flex-row md:flex-wrap">
-              <p
-                className="ws-tagline text-center md:text-start"
-                data-testid="pro-workspace-hero-tagline"
-              >
+            <div className="mt-2.5 flex flex-col items-center justify-center">
+              <p className="ws-tagline text-center" data-testid="pro-workspace-hero-tagline">
                 {t('home.slogan')}
               </p>
-              <a
-                href={EUREKA_GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid="pro-workspace-hero-github"
-                className="ws-gh-pill"
-              >
-                <Github className="size-3.5" aria-hidden="true" />
-                GitHub
-                <GitHubStarCount />
-              </a>
+              <div className="ws-brass-ornament" aria-hidden="true">
+                <span className="ws-brass-ornament-line" />
+              </div>
             </div>
           </div>
 
-          {/* Beat two: the composer, the one object on this page with real
-              craft spent on it. It gets the larger gap of the two, because the
-              gap is what says which of them the page is actually about. It
-              also leaves room for a failed attachment's popover, which rises
-              about 34px above the composer, to clear the tagline. */}
-          <div className="ws-home-composer ws-enter ws-d2 mt-11">
+          {/* Beat two: Liquid Glass composer + frosted starter chips. */}
+          <div className="ws-home-composer ws-liquid-stage ws-enter ws-d2 mt-8">
             <ProLaunchPanel
               autoFocus
               focusSignal={composerReset}
@@ -152,23 +113,35 @@ export function WorkspaceHome({
               onSessionCreatedAfterLeaving={onOpenSessionAfterLeaving}
               materialSeed={materialSeed}
               onMaterialSeedConsumed={onMaterialSeedConsumed}
-              promptSeed={promptSeed}
-              onPromptSeedConsumed={onPromptSeedConsumed}
+              promptSeed={activeSeed}
+              onPromptSeedConsumed={handleSeedConsumed}
             />
+          </div>
+
+          <div
+            className="ws-starter-row ws-enter ws-d2 mt-5 flex flex-wrap items-center justify-center gap-2.5"
+            data-testid="pro-workspace-starters"
+          >
+            {STARTER_KEYS.map((id) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() =>
+                  setStarterSeed({
+                    key: nextPromptSeedKey(),
+                    text: t(`workspace.tour.examples.${id}.prompt`),
+                    send: false,
+                  })
+                }
+                className="ws-starter-chip"
+              >
+                <Sparkles className="ws-starter-chip-icon size-3.5 shrink-0" aria-hidden="true" />
+                <span className="truncate">{t(`workspace.tour.examples.${id}.label`)}</span>
+              </button>
+            ))}
           </div>
         </section>
 
-        {/* The featured feed. It no longer waits below the fold: `.ws-featured`
-            carries a negative margin that lifts its head — and a slice of the
-            first card row — over the fold, so the composer's screen ends by
-            showing what the rest of the surface is rather than by pointing at
-            it. The first screen's own box is untouched, so the lockup and the
-            composer sit exactly where they sat.
-
-            No entrance animation here. It used to rise on a 260ms delay as the
-            third beat of the load; the head is now on screen at rest, and a
-            section that animates in under a composer the user is typing into
-            is a distraction with a delay on it. */}
         <section
           data-testid="pro-workspace-featured"
           className="ws-featured flex w-full flex-col items-center [&>div]:mt-0"
@@ -181,34 +154,5 @@ export function WorkspaceHome({
         </section>
       </div>
     </main>
-  );
-}
-
-/**
- * The repository's star count, appended to the GitHub pill. Until it arrives,
- * or when it cannot be had, nothing renders, so the pill looks as it always did.
- */
-function GitHubStarCount() {
-  const [stars, setStars] = useState<number | null>(null);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(GITHUB_STARS_ENDPOINT, { signal: controller.signal })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((body: { stars?: unknown } | null) => {
-        if (typeof body?.stars === 'number') setStars(body.stars);
-      })
-      .catch(() => {
-        // The count is decoration; the pill stands without it.
-      });
-    return () => controller.abort();
-  }, []);
-
-  if (stars === null) return null;
-  return (
-    <span className="ws-gh-stars" data-testid="pro-workspace-hero-github-stars">
-      <Star className="size-3 fill-amber-400 text-amber-400" aria-hidden="true" />
-      {formatStarCount(stars)}
-    </span>
   );
 }

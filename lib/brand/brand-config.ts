@@ -29,6 +29,6 @@ export const DEFAULT_BRAND: BrandConfig = {
   shortName: 'Eureka',
   logoSrc: '/logo-horizontal.png',
   logoHasWordmark: true,
-  markSrc: '/eureka-mark.png',
+  markSrc: '/android-chrome-192x192.png',
   themeColor: '#722ed1',
 };

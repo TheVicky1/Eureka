@@ -148,8 +148,17 @@
     scrollbar-gutter: stable;
     overflow-y: scroll;
   }
+  /* Full-viewport workbench shell manages its own internal scroll containers;
+     suppress the document scrollbar gutter so no bar shows beside the board. */
+  html:has(.ws-root) {
+    scrollbar-gutter: auto;
+    overflow: hidden;
+  }
   body {
     @apply bg-background text-foreground;
+  }
+  body:has(.ws-root.ws-board) {
+    background-color: #221309;
   }
   /* Radix modal overlays wrap with `react-remove-scroll`, which compensates
      for the removed page scrollbar by adding right-side body spacing. This

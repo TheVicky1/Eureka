@@ -689,7 +689,7 @@ function ProLaunchSend({
       className={cn(
         'inline-flex size-8 items-center justify-center rounded-lg transition-all duration-200',
         canSend
-          ? 'bg-violet-600 text-white shadow-sm shadow-violet-600/25 hover:opacity-90'
+          ? 'ws-send-live bg-violet-600 text-white shadow-sm shadow-violet-600/25 hover:opacity-90'
           : 'bg-muted text-muted-foreground/40',
       )}
     >

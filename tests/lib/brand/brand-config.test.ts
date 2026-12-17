@@ -5,7 +5,7 @@ describe('DEFAULT_BRAND (single-brand build)', () => {
   it('uses the original product identity for full chrome', () => {
     expect(DEFAULT_BRAND.productName).toBe('Eureka');
     expect(DEFAULT_BRAND.shortName).toBe('Eureka');
-    expect(DEFAULT_BRAND.markSrc).toBe('/eureka-mark.png');
+    expect(DEFAULT_BRAND.markSrc).toBe('/android-chrome-192x192.png');
     expect(DEFAULT_BRAND.themeColor).toBe('#722ed1');
   });
 

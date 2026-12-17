@@ -4,6 +4,7 @@ import { identifyRequestDevice } from '@/lib/adaptive/request-device';
 import { cookies, headers } from 'next/headers';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
+import localFont from 'next/font/local';
 import './globals.css';
 import '@eureka/renderer/fonts.css';
 import 'animate.css';
@@ -36,6 +37,25 @@ import '@fontsource-variable/inter';
 // Every font the slide font picker offers, by the names it writes (see configs/font.ts),
 // on every page: a slide renders its picked font outside the editor too.
 import './slide-fonts';
+
+// Chalk lettering for the workbench's board theme (Gloria Hallelujah, OFL) and the
+// serif that pairs with it (Gelasio, OFL). Both are vendored under public/fonts.
+const chalk = localFont({
+  src: '../public/fonts/gloria-hallelujah/GloriaHallelujah.ttf',
+  variable: '--font-chalk',
+  display: 'swap',
+  preload: false,
+  fallback: ['Georgia', 'serif'],
+});
+
+const gelasio = localFont({
+  src: '../public/fonts/gelasio/Gelasio-Variable.ttf',
+  variable: '--font-gelasio',
+  weight: '400 700',
+  display: 'swap',
+  preload: false,
+  fallback: ['Georgia', 'serif'],
+});
 
 /**
  * Applies the dark theme before the first paint. `ThemeProvider` resolves the
@@ -80,7 +100,7 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body
-        className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}
+        className={`${GeistSans.variable} ${GeistMono.variable} ${gelasio.variable} ${chalk.variable} antialiased`}
         suppressHydrationWarning
       >
         <AdaptiveProvider initialMobileLayout={initialMobileLayout}>
