@@ -85,6 +85,12 @@ COPY . .
 # memory, so it does not by itself prevent a host- or VM-level OOM.
 RUN NODE_OPTIONS=--max-old-space-size=1024 pnpm run build:packages
 
+# Next.js starts one page-data worker per CPU it sees by default. Hosted
+# builders such as Render report dozens of CPUs but cap memory, so the
+# "Collecting page data" step was killed for running out of memory. Two
+# workers keep it inside a small build machine; override with the build arg.
+ARG NEXT_BUILD_CPUS=2
+ENV NEXT_BUILD_CPUS=$NEXT_BUILD_CPUS
 RUN pnpm build
 
 # ---- Stage 4: Runner ----
