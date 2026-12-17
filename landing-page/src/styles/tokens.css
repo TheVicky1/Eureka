@@ -1,0 +1,51 @@
+/*
+ * Eureka — The Timeless Classroom Design Tokens
+ * Strictly scoped to `.eureka-classroom-root` so nothing leaks into the main app.
+ */
+
+.eureka-classroom-root {
+  /* Core material palette */
+  --lp-chalkboard: #1c3026;
+  --lp-forest: #122219;
+  --lp-academic-green: #304536;
+  --lp-walnut: #69432b;
+  --lp-walnut-dark: #3d281c;
+  --lp-ivory: #f2e8d5;
+  --lp-parchment: #e8d8bb;
+  --lp-chalk: #f7efdf;
+  --lp-brass: #b99a5d;
+  --lp-brass-soft: rgba(185, 154, 93, 0.34);
+  --lp-ink: #1e2019;
+  --lp-muted: #4b463c;
+
+  /* Surface derivatives */
+  --lp-paper-card: #f8f2e6;
+  --lp-paper-border: rgba(61, 40, 28, 0.14);
+  --lp-chalk-muted: rgba(247, 239, 223, 0.78);
+  --lp-chalk-line: rgba(247, 239, 223, 0.2);
+
+  /* Typography */
+  --lp-font-serif: var(--font-lp-serif), 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --lp-font-sans: var(--font-lp-sans), 'DM Sans', system-ui, -apple-system, sans-serif;
+  --lp-font-hand: var(--font-lp-hand), 'Caveat', cursive;
+
+  /* Layout & 8px spacing scale */
+  --lp-max-width: 1280px;
+  --lp-nav-height: 76px;
+  --lp-section-py: clamp(4.5rem, 8vw, 8rem);
+  --lp-radius-sm: 4px;
+  --lp-radius-md: 8px;
+  --lp-radius-lg: 12px;
+
+  /* Physical shadows */
+  --lp-shadow-paper: 0 1px 2px rgba(36, 37, 31, 0.06), 0 10px 28px -10px rgba(61, 40, 28, 0.14);
+  --lp-shadow-frame:
+    0 24px 56px -18px rgba(18, 34, 25, 0.42), inset 0 1px 0 rgba(247, 239, 223, 0.14);
+
+  font-family: var(--lp-font-sans);
+  color: var(--lp-ink);
+  background-color: var(--lp-ivory);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
