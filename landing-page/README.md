@@ -18,10 +18,10 @@ landing-page/
 ## Integration Strategy
 
 - **Zero framework duplication:** Reuses the root Next.js 16 + React 19 + Tailwind CSS + Lucide installation via TypeScript path mapping (`@/landing-page/src/...`).
-- **Isolated styling:** Every CSS variable and rule is scoped under `.eureka-classroom-root` so no styles affect `/learn`, `/classroom`, or `/workspace`.
+- **Isolated styling:** Every CSS variable and rule is scoped under `.eureka-classroom-root` so no styles affect `/`, `/classroom`, or `/workspace`.
 - **Static assets:** Served directly from `public/landing-assets/` (`classroom/`, `illustrations/`, `product/`, `textures/`).
 - **Independent preview:** Mounted at `/landing-preview` (`app/landing-preview/`) for independent visual and responsive verification before replacing the root entry point.
-- **Legitimate application routes:** Primary CTAs connect directly to `/learn` (and `/workspace` where enabled) and `https://github.com/TheVicky1/Eureka`.
+- **Legitimate application routes:** Primary CTAs connect directly to the app at `/` (`APP_HREF` in `src/lib/routes.ts`) and `https://github.com/TheVicky1/Eureka`.
 
 ## Development Commands
 
