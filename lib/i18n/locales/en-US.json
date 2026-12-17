@@ -26,7 +26,7 @@
     "examplesLabel": "Try an example",
     "examplePython": "Learn Python from scratch",
     "exampleFourier": "Explain the Fourier transform with intuitive examples",
-    "slogan": "Generative Learning in Multi-Agent Interactive Classroom",
+    "slogan": "Upload your notes. Get a live class.",
     "greetingWithName": "Hi, {{name}}"
   },
   "toolbar": {
@@ -674,7 +674,7 @@
     "timeline": {
       "title": "Narration script",
       "regenAllTts": "Regenerate all voiceover",
-      "emptyHint": "Drag actions onto the axis to start, or let MAIC Agent generate narration.",
+      "emptyHint": "Drag actions onto the axis to start, or let Eureka Agent generate narration.",
       "speechPlaceholder": "Enter this narration line…",
       "reorder": "Drag to reorder",
       "moveLeft": "Move left",

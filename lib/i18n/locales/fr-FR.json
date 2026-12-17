@@ -26,7 +26,7 @@
     "examplesLabel": "Exemples de sujets",
     "examplePython": "Apprendre Python de zéro",
     "exampleFourier": "Comprendre la transformée de Fourier par des exemples",
-    "slogan": "L’apprentissage génératif en classe interactive multi-agents",
+    "slogan": "Importez vos notes. Obtenez un cours en direct.",
     "greetingWithName": "Bonjour, {{name}}"
   },
   "toolbar": {
@@ -674,7 +674,7 @@
     "timeline": {
       "title": "Texte de narration",
       "regenAllTts": "Régénérer toutes les voix off",
-      "emptyHint": "Faites glisser des actions sur l’axe pour commencer, ou laissez l’agent MAIC générer la narration.",
+      "emptyHint": "Faites glisser des actions sur l’axe pour commencer, ou laissez l’agent Eureka générer la narration.",
       "speechPlaceholder": "Saisissez cette réplique de narration…",
       "reorder": "Faire glisser pour réordonner",
       "moveLeft": "Déplacer vers la gauche",

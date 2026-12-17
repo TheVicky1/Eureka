@@ -13,7 +13,10 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#000000",
-  "background_color": "#000000",
-  "display": "standalone"
+  "theme_color": "#3155E7",
+  "background_color": "#F7F5EF",
+  "display": "standalone",
+  "start_url": "/",
+  "scope": "/",
+  "description": "Upload your notes. Get a live class."
 }

@@ -26,7 +26,7 @@
     "examplesLabel": "جرّب موضوعًا",
     "examplePython": "تعلم Python من الصفر",
     "exampleFourier": "شرح تحويل فورييه بأمثلة مبسطة",
-    "slogan": "التعلّم التوليدي في فصل تفاعلي متعدد الوكلاء",
+    "slogan": "ارفع ملاحظاتك. احصل على فصل مباشر.",
     "greetingWithName": "مرحبًا، {{name}}"
   },
   "toolbar": {
@@ -674,7 +674,7 @@
     "timeline": {
       "title": "نص السرد",
       "regenAllTts": "إعادة توليد كل التعليق الصوتي",
-      "emptyHint": "اسحب الإجراءات إلى المحور للبدء، أو دع MAIC Agent يولّد السرد.",
+      "emptyHint": "اسحب الإجراءات إلى المحور للبدء، أو دع Eureka Agent يولّد السرد.",
       "speechPlaceholder": "أدخل سطر السرد هذا…",
       "reorder": "اسحب لإعادة الترتيب",
       "moveLeft": "تحريك لليسار",

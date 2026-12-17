@@ -61,7 +61,7 @@ describe('a sent message', () => {
     const container = await mount({ text: 'hello' });
     expect(container.querySelector('[data-tone]')).toBeNull();
     expect(container.querySelector('.bg-primary')).toBeNull();
-    expect(container.querySelector('.bg-violet-100')).not.toBeNull();
+    expect(container.querySelector('.bg-brand-100')).not.toBeNull();
   });
 
   it('leaves what does not resolve as written', async () => {

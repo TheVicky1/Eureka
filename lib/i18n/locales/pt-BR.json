@@ -26,7 +26,7 @@
     "examplesLabel": "Experimente um tema",
     "examplePython": "Aprender Python do zero",
     "exampleFourier": "Transformada de Fourier com exemplos intuitivos",
-    "slogan": "Aprendizagem Generativa em Sala de Aula Interativa Multi-Agente",
+    "slogan": "Envie suas anotações. Receba uma aula ao vivo.",
     "greetingWithName": "Olá, {{name}}"
   },
   "toolbar": {
@@ -645,7 +645,7 @@
     "timeline": {
       "title": "Roteiro de narração",
       "regenAllTts": "Regenerar toda a narração",
-      "emptyHint": "Arraste as ações para o eixo para começar, ou deixe o MAIC Agent gerar a narração.",
+      "emptyHint": "Arraste as ações para o eixo para começar, ou deixe o Eureka Agent gerar a narração.",
       "speechPlaceholder": "Digite esta linha de narração…",
       "reorder": "Arraste para reordenar",
       "moveLeft": "Mover à esquerda",

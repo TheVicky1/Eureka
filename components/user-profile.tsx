@@ -22,7 +22,7 @@ const FILE_INPUT_ID = 'user-avatar-upload';
 
 /** The selected avatar: a box-shadow ring outside the tile, so nothing in the row moves. */
 const AVATAR_SELECTED_RING =
-  'ring-2 ring-violet-400 dark:ring-violet-500 ring-offset-1 ring-offset-popover';
+  'ring-2 ring-brand-400 dark:ring-brand-500 ring-offset-1 ring-offset-popover';
 
 /**
  * Turn a picked image file into the stored avatar: a 128px, centre-cropped
@@ -190,7 +190,7 @@ export function UserProfileCard({
         >
           <div
             data-profile-avatar=""
-            className="size-11 rounded-full bg-gray-50 dark:bg-gray-800 overflow-hidden ring-2 ring-violet-300/50 dark:ring-violet-600/40 group-hover/avatar:ring-violet-400 dark:group-hover/avatar:ring-violet-500 transition-all"
+            className="size-11 rounded-full bg-gray-50 dark:bg-gray-800 overflow-hidden ring-2 ring-brand-300/50 dark:ring-brand-600/40 group-hover/avatar:ring-brand-400 dark:group-hover/avatar:ring-brand-500 transition-all"
           >
             <img src={avatar} alt="" className="size-full object-cover" />
           </div>
@@ -220,11 +220,11 @@ export function UserProfileCard({
                 maxLength={20}
                 placeholder={t('profile.defaultNickname')}
                 data-profile-name=""
-                className="flex-1 min-w-0 h-7 bg-transparent border-b-2 border-violet-400 dark:border-violet-500 text-sm font-semibold text-foreground outline-none placeholder:text-muted-foreground/40"
+                className="flex-1 min-w-0 h-7 bg-transparent border-b-2 border-brand-400 dark:border-brand-500 text-sm font-semibold text-foreground outline-none placeholder:text-muted-foreground/40"
               />
               <button
                 onClick={commitName}
-                className="shrink-0 size-6 rounded-md flex items-center justify-center text-violet-500 hover:bg-violet-100 dark:hover:bg-violet-900/30 transition-colors"
+                className="shrink-0 size-6 rounded-md flex items-center justify-center text-brand-500 hover:bg-brand-100 dark:hover:bg-brand-900/30 transition-colors"
               >
                 <Check className="size-3.5" />
               </button>
@@ -292,7 +292,7 @@ export function UserProfileCard({
                   isCustomAvatar(avatar)
                     ? cn(
                         AVATAR_SELECTED_RING,
-                        'border-violet-300 dark:border-violet-600 bg-violet-50 dark:bg-violet-900/30',
+                        'border-brand-300 dark:border-brand-600 bg-brand-50 dark:bg-brand-900/30',
                       )
                     : 'border-muted-foreground/30 text-muted-foreground/50 hover:border-muted-foreground/50',
                 )}
