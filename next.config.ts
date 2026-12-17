@@ -76,6 +76,11 @@ const nextConfig: NextConfig = {
   ],
   experimental: {
     proxyClientMaxBodySize: '200mb',
+    // Build workers. Unset means Next's default (one per CPU); the Docker
+    // build sets NEXT_BUILD_CPUS so hosted builders do not run out of memory.
+    ...(Number(process.env.NEXT_BUILD_CPUS) > 0
+      ? { cpus: Number(process.env.NEXT_BUILD_CPUS) }
+      : {}),
   },
   async headers() {
     const extraAncestors = process.env.ALLOWED_FRAME_ANCESTORS?.trim();
