@@ -1338,11 +1338,11 @@
     "selectedAgents": "选中的智能体",
     "required": "必选",
     "agentNames": {
-      "default-1": "AI教师",
-      "default-2": "AI助教",
-      "default-3": "显眼包",
-      "default-4": "好奇宝宝",
-      "default-5": "笔记员",
+      "default-1": "老师",
+      "default-2": "提问者",
+      "default-3": "质疑者",
+      "default-4": "笔记员",
+      "default-5": "助教",
       "default-6": "思考者"
     },
     "agentRoles": {
@@ -1351,12 +1351,12 @@
       "student": "学生"
     },
     "agentDescriptions": {
-      "default-1": "主讲教师，清晰有条理地讲解知识",
-      "default-2": "辅助讲解，帮助同学理解重点",
-      "default-3": "活跃气氛，用幽默让课堂更有趣",
-      "default-4": "充满好奇心，总爱追问为什么",
-      "default-5": "认真记录，整理课堂重点笔记",
-      "default-6": "深入思考，喜欢探讨问题本质"
+      "default-1": "主讲课程，讲解、板书并纠正误解",
+      "default-2": "提出你没想到要问的问题",
+      "default-3": "说出常见误解，让它在课上被纠正",
+      "default-4": "总结每部分的重点",
+      "default-5": "换个说法讲解，举生活中的例子",
+      "default-6": "连接不同概念，追问“如果……会怎样”"
     },
     "close": "关闭",
     "providerNames": {

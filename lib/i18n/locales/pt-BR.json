@@ -1338,12 +1338,12 @@
     "selectedAgents": "Agentes Selecionados",
     "required": "Obrigatório",
     "agentNames": {
-      "default-1": "Professor de IA",
-      "default-2": "Assistente de IA",
-      "default-3": "Animador da Turma",
-      "default-4": "Mente Curiosa",
-      "default-5": "Anotador",
-      "default-6": "Pensador Profundo"
+      "default-1": "Professor",
+      "default-2": "Questionador",
+      "default-3": "Desafiador",
+      "default-4": "Anotador",
+      "default-5": "Assistente de ensino",
+      "default-6": "Pensador profundo"
     },
     "agentRoles": {
       "teacher": "Professor",
@@ -1351,12 +1351,12 @@
       "student": "Estudante"
     },
     "agentDescriptions": {
-      "default-1": "Professor principal com explicações claras e bem estruturadas",
-      "default-2": "Apoia o aprendizado e ajuda a esclarecer pontos-chave",
-      "default-3": "Traz humor e energia para a sala de aula",
-      "default-4": "Sempre curioso, adora perguntar por quê e como",
-      "default-5": "Registra e organiza as anotações da aula com dedicação",
-      "default-6": "Pensa profundamente e explora a essência dos temas"
+      "default-1": "Conduz a aula, explica, desenha e corrige equívocos",
+      "default-2": "Faz a pergunta que você não pensou em fazer",
+      "default-3": "Levanta o equívoco clássico para que seja corrigido",
+      "default-4": "Resume os pontos principais de cada parte",
+      "default-5": "Explica de outro jeito com exemplos do dia a dia",
+      "default-6": "Conecta ideias e pergunta e se"
     },
     "close": "Fechar",
     "providerNames": {

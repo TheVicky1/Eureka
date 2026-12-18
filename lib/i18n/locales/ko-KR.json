@@ -1338,12 +1338,12 @@
     "selectedAgents": "선택된 에이전트",
     "required": "필수",
     "agentNames": {
-      "default-1": "AI 선생님",
-      "default-2": "AI 보조 선생님",
-      "default-3": "분위기 메이커",
-      "default-4": "호기심 왕",
-      "default-5": "노트 필기왕",
-      "default-6": "깊은 생각가"
+      "default-1": "선생님",
+      "default-2": "질문자",
+      "default-3": "도전자",
+      "default-4": "노트 담당",
+      "default-5": "조교",
+      "default-6": "깊은 사색가"
     },
     "agentRoles": {
       "teacher": "선생님",
@@ -1351,12 +1351,12 @@
       "student": "학생"
     },
     "agentDescriptions": {
-      "default-1": "명확하고 체계적인 설명으로 수업을 이끄는 주 선생님",
-      "default-2": "학습을 돕고 핵심 내용을 명확히 정리해 드립니다",
-      "default-3": "교실에 유머와 활기를 불어넣습니다",
-      "default-4": "항상 왜, 어떻게를 묻는 호기심 가득한 학생",
-      "default-5": "수업 내용을 성실하게 기록하고 정리합니다",
-      "default-6": "주제의 본질을 깊이 탐구하고 사고합니다"
+      "default-1": "수업을 이끌고, 설명하고, 판서하며 오개념을 바로잡습니다",
+      "default-2": "미처 생각하지 못한 질문을 던집니다",
+      "default-3": "흔한 오개념을 꺼내 수업에서 바로잡게 합니다",
+      "default-4": "각 부분의 핵심을 정리합니다",
+      "default-5": "다른 방식과 일상 예시로 설명합니다",
+      "default-6": "개념을 연결하고 '만약 ~라면'을 묻습니다"
     },
     "close": "닫기",
     "providerNames": {

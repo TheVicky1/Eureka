@@ -179,3 +179,20 @@ it.each([
     expect(student.voiceConfig).toBeUndefined();
   },
 );
+
+describe('agent profiles prompt', () => {
+  beforeEach(() => {
+    mocks.callLLM.mockReset();
+  });
+
+  it('asks for the Eureka roster: teacher, Questioner and Challenger', async () => {
+    answer(classroom);
+    await generateAgentProfiles({ ...request, model }, { log: testLogger() });
+
+    const prompt = String(mocks.callLLM.mock.calls[0][0].prompt);
+    expect(prompt).toContain('a Questioner (role "student")');
+    expect(prompt).toContain('a Challenger (role "student")');
+    expect(prompt).toContain('corrects every misconception raised in class');
+    expect(prompt).toContain('"Teacher", "Questioner", "Challenger"');
+  });
+});

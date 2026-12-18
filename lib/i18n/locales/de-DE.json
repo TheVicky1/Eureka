@@ -1338,12 +1338,12 @@
     "selectedAgents": "Ausgewählte Agenten",
     "required": "Erforderlich",
     "agentNames": {
-      "default-1": "KI-Lehrkraft",
-      "default-2": "KI-Assistent",
-      "default-3": "Klassenclown",
-      "default-4": "Neugieriger Geist",
-      "default-5": "Mitschreiber",
-      "default-6": "Denker"
+      "default-1": "Lehrkraft",
+      "default-2": "Fragensteller",
+      "default-3": "Herausforderer",
+      "default-4": "Protokollant",
+      "default-5": "Lehrassistenz",
+      "default-6": "Tiefdenker"
     },
     "agentRoles": {
       "teacher": "Lehrkraft",
@@ -1351,12 +1351,12 @@
       "student": "Lernender"
     },
     "agentDescriptions": {
-      "default-1": "Leitet den Unterricht mit klaren und strukturierten Erklärungen",
-      "default-2": "Unterstützt beim Lernen und verdeutlicht wichtige Punkte",
-      "default-3": "Bringt Humor und Schwung in den Kurs",
-      "default-4": "Ist stets neugierig und fragt gern, warum und wie etwas funktioniert",
-      "default-5": "Hält Unterrichtsnotizen gewissenhaft fest und ordnet sie",
-      "default-6": "Denkt gründlich nach und ergründet den Kern der Themen"
+      "default-1": "Leitet den Unterricht, erklärt, zeichnet und korrigiert Fehlvorstellungen",
+      "default-2": "Stellt die Frage, an die du nicht gedacht hast",
+      "default-3": "Bringt die typische Fehlvorstellung ein, damit sie korrigiert wird",
+      "default-4": "Fasst die Kernpunkte jedes Teils zusammen",
+      "default-5": "Erklärt es anders, mit Alltagsbeispielen",
+      "default-6": "Verknüpft Ideen und fragt: Was wäre, wenn?"
     },
     "close": "Schließen",
     "providerNames": {

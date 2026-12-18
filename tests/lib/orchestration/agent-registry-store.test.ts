@@ -317,7 +317,7 @@ describe('changing custom agents', () => {
     await expect(registry().deleteAgent('default-1')).rejects.toThrow(/built in/);
     await expect(registry().addAgent(custom('default-9'))).rejects.toThrow(/built in/);
     await expect(registry().addAgent({ ...custom('tutor'), name: '' })).rejects.toThrow();
-    expect(registry().getAgent('default-1')?.name).toBe('AI teacher');
+    expect(registry().getAgent('default-1')?.name).toBe('Teacher');
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

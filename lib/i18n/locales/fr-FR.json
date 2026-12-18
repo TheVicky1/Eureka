@@ -1338,12 +1338,12 @@
     "selectedAgents": "Agents sélectionnés",
     "required": "Obligatoire",
     "agentNames": {
-      "default-1": "Professeur IA",
-      "default-2": "Assistant IA",
-      "default-3": "Le boute-en-train",
-      "default-4": "L’esprit curieux",
-      "default-5": "Le preneur de notes",
-      "default-6": "Le penseur"
+      "default-1": "Professeur",
+      "default-2": "Questionneur",
+      "default-3": "Contradicteur",
+      "default-4": "Preneur de notes",
+      "default-5": "Assistant pédagogique",
+      "default-6": "Penseur profond"
     },
     "agentRoles": {
       "teacher": "Professeur",
@@ -1351,12 +1351,12 @@
       "student": "Élève"
     },
     "agentDescriptions": {
-      "default-1": "Professeur principal, aux explications claires et structurées",
-      "default-2": "Accompagne l’apprentissage et aide à clarifier les points clés",
-      "default-3": "Apporte humour et énergie à la classe",
-      "default-4": "Toujours curieux, adore demander pourquoi et comment",
-      "default-5": "Note et organise consciencieusement le contenu du cours",
-      "default-6": "Réfléchit en profondeur et explore l’essence des sujets"
+      "default-1": "Mène le cours, explique, dessine et corrige les idées fausses",
+      "default-2": "Pose la question à laquelle vous n'aviez pas pensé",
+      "default-3": "Avance l'idée fausse classique pour qu'elle soit corrigée",
+      "default-4": "Résume les points clés de chaque partie",
+      "default-5": "Reformule et donne des exemples du quotidien",
+      "default-6": "Relie les idées et demande et si"
     },
     "close": "Fermer",
     "providerNames": {
