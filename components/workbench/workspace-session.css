@@ -1,0 +1,112 @@
+/* ── Chat & Classroom on the Chalkboard ──────────────────────────────────────
+   `.ws-session` is set on the shell while a chat or a classroom is open. It
+   shares the home board's tokens, walnut rail and popovers with `.ws-board`
+   (workspace-board.css), so the chat, which reads only shadcn tokens, already
+   follows. This file adds what the panes need: the slate behind them, walnut
+   headers, and the teacher/student strip as the board's chalk tray.
+
+   The slide stays exactly as generated. It is the projector screen hung on the
+   board, so nothing here touches slide content. */
+
+/* ── Slate behind every pane ─────────────────────────────────────────────── */
+.ws-root.ws-session .ws-canvas,
+.ws-root.ws-session .ws-pane {
+  background-color: #183025;
+  background-image:
+    radial-gradient(70% 46% at 50% 0%, rgba(252, 240, 212, 0.07), transparent 72%),
+    radial-gradient(100% 90% at 50% 50%, transparent 52%, rgba(7, 15, 11, 0.48) 100%),
+    var(--ws-grain);
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+
+/* The seam between the chat and the classroom: the rail's brass fillet. */
+.ws-root.ws-session .ws-pane {
+  box-shadow:
+    inset -1px 0 0 0 rgba(216, 180, 102, 0.24),
+    inset -2px 0 0 0 rgba(8, 16, 11, 0.62);
+}
+
+.ws-root.ws-session .ws-pane-last {
+  box-shadow: none;
+}
+
+/* ── Pane headers: walnut moulding over the board ───────────────────────── */
+.ws-root.ws-session .ws-pane-head,
+.ws-root.ws-session .ws-classroom-head {
+  background-color: #2a190e;
+  background-image:
+    linear-gradient(180deg, rgba(255, 228, 186, 0.07), rgba(0, 0, 0, 0.2)), var(--ws-wood-grain);
+  box-shadow:
+    inset 0 -1px 0 0 rgba(216, 180, 102, 0.32),
+    0 6px 14px -8px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Chat ───────────────────────────────────────────────────────────────── */
+.ws-root.ws-session [data-testid='workbench-chat'] {
+  background: transparent;
+}
+
+/* ── Classroom: the board behind the slide ──────────────────────────────── */
+.ws-root.ws-session .classroom-playback,
+.ws-root.ws-session .classroom-playback .bg-gray-50,
+.ws-root.ws-session .classroom-playback [class*='bg-gray-50/'] {
+  background-color: transparent;
+}
+
+/* ── Teacher and students: the chalk tray under the board ───────────────── */
+.ws-root.ws-session [data-testid='roundtable-region'] {
+  background-color: #2a190e;
+  background-image:
+    linear-gradient(180deg, rgba(255, 228, 186, 0.1) 0%, rgba(0, 0, 0, 0.24) 100%),
+    var(--ws-wood-grain);
+  border-color: rgba(216, 180, 102, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 194, 0.3),
+    inset 0 2px 0 rgba(216, 180, 102, 0.22),
+    0 -10px 24px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* The stage inside the tray: a darker inset of the slate, so the strip reads
+   as one recessed ledge rather than a second card. */
+.ws-root.ws-session [data-testid='roundtable-non-presentation-card'] {
+  background: rgba(10, 22, 16, 0.5);
+  border-color: rgba(216, 180, 102, 0.2);
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.45),
+    inset 0 -1px 0 rgba(255, 232, 194, 0.08);
+}
+
+/* Teacher and student columns at either end of the tray. */
+.ws-root.ws-session [data-testid='roundtable-region'] [class*='dark:bg-gray-900/40'] {
+  background: transparent;
+  border-color: rgba(216, 180, 102, 0.18);
+}
+
+/* The speech bubble: the home composer's glass, so the teacher's words sit on
+   the same material the learner typed into. */
+.ws-root.ws-session [data-testid='roundtable-region'] .rounded-2xl.border {
+  background: var(--ws-glass-bg);
+  -webkit-backdrop-filter: var(--ws-glass-blur);
+  backdrop-filter: var(--ws-glass-blur);
+  border-color: rgba(255, 250, 238, 0.22);
+  box-shadow: var(--ws-glass-rim), var(--ws-glass-drop);
+}
+
+/* ── The page frame ───────────────────────────────────────────────────────
+   A slide covers this frame edge to edge, so slides look as generated. Pages
+   that draw their own background (quiz, interactive, project covers) sit on a
+   lighter pane of the same slate instead of the old navy. */
+.ws-root.ws-session .classroom-playback [class*='shadow-2xl'][class*='dark:bg-gray-800'] {
+  background-color: #1f3d2f;
+  background-image: radial-gradient(80% 60% at 50% 0%, rgba(252, 240, 212, 0.08), transparent 70%);
+  box-shadow:
+    0 0 0 1px rgba(216, 180, 102, 0.28),
+    0 24px 48px -18px rgba(3, 8, 5, 0.75);
+}
+
+.ws-root.ws-session .classroom-playback [class*='dark:from-gray-900'] {
+  --tw-gradient-from: transparent;
+  --tw-gradient-to: transparent;
+  --tw-gradient-stops: transparent, transparent;
+  background-image: none;
+}

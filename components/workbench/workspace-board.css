@@ -17,17 +17,17 @@
   display: none;
 }
 
-.ws-root.ws-board .ws-only-board {
+.ws-root:is(.ws-board, .ws-session) .ws-only-board {
   display: inline-flex;
 }
 
-.ws-root.ws-board .ws-hide-on-board {
+.ws-root:is(.ws-board, .ws-session) .ws-hide-on-board {
   display: none !important;
 }
 
 /* Real Eureka brand logo mark (`android-chrome-192x192.png` is white on black;
    `screen` drops the black square transparently inside its frosted-walnut tile). */
-.ws-root.ws-board .ws-brand-mark-tile {
+.ws-root:is(.ws-board, .ws-session) .ws-brand-mark-tile {
   display: inline-grid;
   place-items: center;
   width: 32px;
@@ -41,7 +41,7 @@
     0 3px 10px rgba(0, 0, 0, 0.42);
 }
 
-.ws-root.ws-board .ws-brand-mark-img {
+.ws-root:is(.ws-board, .ws-session) .ws-brand-mark-img {
   width: 20px;
   height: 20px;
   object-fit: contain;
@@ -49,7 +49,7 @@
 }
 
 /* ── Root Tokens & Walnut Picture-Frame Moulding ─────────────────────────── */
-.ws-root.ws-board {
+.ws-root:is(.ws-board, .ws-session) {
   color-scheme: dark;
 
   --background: #172e23;
@@ -129,7 +129,11 @@
     inset 0 1.2px 0.5px rgba(255, 253, 248, 0.62), inset 1px 0 0.5px rgba(255, 253, 248, 0.26),
     inset 0 -1px 1.5px rgba(14, 28, 20, 0.32);
   --ws-glass-drop: 0 18px 38px -14px rgba(5, 11, 8, 0.62), 0 3px 10px -2px rgba(5, 11, 8, 0.28);
+}
 
+/* The walnut picture frame is the home board only; a chat or classroom uses
+   the full window. */
+.ws-root.ws-board {
   padding: 9px 9px 13px;
   background-color: #362012;
   background-image:
@@ -166,7 +170,7 @@
   }
 }
 
-.ws-root.ws-board ::selection {
+.ws-root:is(.ws-board, .ws-session) ::selection {
   background: rgba(216, 180, 102, 0.34);
   color: #fff;
 }
@@ -252,7 +256,7 @@
 }
 
 /* ── Honeyed Walnut Wainscoting Sidebar ──────────────────────────────────── */
-.ws-root.ws-board .ws-rail {
+.ws-root:is(.ws-board, .ws-session) .ws-rail {
   background-color: #27170d;
   background-image:
     linear-gradient(
@@ -278,12 +282,12 @@
     10px 0 28px -10px rgba(4, 8, 6, 0.65);
 }
 
-.ws-root.ws-board .ws-rail-foot,
-.ws-root.ws-board .ws-mini-rule {
+.ws-root:is(.ws-board, .ws-session) .ws-rail-foot,
+.ws-root:is(.ws-board, .ws-session) .ws-mini-rule {
   border-color: rgba(244, 238, 225, 0.12);
 }
 
-.ws-root.ws-board .ws-seam-rail {
+.ws-root:is(.ws-board, .ws-session) .ws-seam-rail {
   background: linear-gradient(
     90deg,
     rgba(216, 180, 102, 0.22) 0%,
@@ -292,19 +296,19 @@
   );
 }
 
-.ws-root.ws-board .ws-row {
+.ws-root:is(.ws-board, .ws-session) .ws-row {
   color: #e2d9c6;
 }
 
-.ws-root.ws-board .ws-row:hover,
-.ws-root.ws-board .ws-nav-item:hover,
-.ws-root.ws-board .ws-rail[data-variant='drawer'] .ws-new:hover,
-.ws-root.ws-board .ws-account[data-state='open'] {
+.ws-root:is(.ws-board, .ws-session) .ws-row:hover,
+.ws-root:is(.ws-board, .ws-session) .ws-nav-item:hover,
+.ws-root:is(.ws-board, .ws-session) .ws-rail[data-variant='drawer'] .ws-new:hover,
+.ws-root:is(.ws-board, .ws-session) .ws-account[data-state='open'] {
   background: rgba(248, 240, 224, 0.09);
   color: #fbf7ee;
 }
 
-.ws-root.ws-board .ws-new {
+.ws-root:is(.ws-board, .ws-session) .ws-new {
   background: linear-gradient(180deg, rgba(255, 250, 238, 0.13) 0%, rgba(244, 235, 218, 0.06) 100%);
   border: 1px solid rgba(244, 235, 218, 0.22);
   border-top-color: rgba(255, 250, 238, 0.34);
@@ -314,14 +318,14 @@
     0 2px 6px rgba(0, 0, 0, 0.34);
 }
 
-.ws-root.ws-board .ws-new:hover {
+.ws-root:is(.ws-board, .ws-session) .ws-new:hover {
   border-color: rgba(216, 180, 102, 0.5);
   background: linear-gradient(180deg, rgba(255, 250, 238, 0.18) 0%, rgba(244, 235, 218, 0.09) 100%);
 }
 
-.ws-root.ws-board .ws-nav-item[aria-current='page'],
-.ws-root.ws-board .ws-nav-item[data-active='true'],
-.ws-root.ws-board .ws-row[aria-current='true'] {
+.ws-root:is(.ws-board, .ws-session) .ws-nav-item[aria-current='page'],
+.ws-root:is(.ws-board, .ws-session) .ws-nav-item[data-active='true'],
+.ws-root:is(.ws-board, .ws-session) .ws-row[aria-current='true'] {
   background: linear-gradient(90deg, rgba(216, 180, 102, 0.2) 0%, rgba(248, 240, 224, 0.08) 100%);
   box-shadow:
     inset 2.5px 0 0 #d8b466,
@@ -329,19 +333,19 @@
   color: #fffaf0;
 }
 
-.ws-root.ws-board .ws-nav-item[aria-current='page'] svg,
-.ws-root.ws-board .ws-mini-btn[aria-current='page'] svg,
-.ws-root.ws-board .ws-mini-btn.ws-mini-on svg {
+.ws-root:is(.ws-board, .ws-session) .ws-nav-item[aria-current='page'] svg,
+.ws-root:is(.ws-board, .ws-session) .ws-mini-btn[aria-current='page'] svg,
+.ws-root:is(.ws-board, .ws-session) .ws-mini-btn.ws-mini-on svg {
   color: #e4c274;
 }
 
-.ws-root.ws-board .ws-mini-btn.ws-mini-on,
-.ws-root.ws-board .ws-mini-btn[aria-current='page'] {
+.ws-root:is(.ws-board, .ws-session) .ws-mini-btn.ws-mini-on,
+.ws-root:is(.ws-board, .ws-session) .ws-mini-btn[aria-current='page'] {
   background: rgba(216, 180, 102, 0.16);
   box-shadow: inset 0 0 0 1px rgba(216, 180, 102, 0.35);
 }
 
-.ws-root.ws-board .ws-kbd {
+.ws-root:is(.ws-board, .ws-session) .ws-kbd {
   background: rgba(248, 240, 224, 0.08);
   border-color: rgba(248, 240, 224, 0.18);
   color: #d6cdbb;
@@ -745,14 +749,14 @@
 }
 
 /* ── Popovers, Onboarding Tour & Account ─────────────────────────────────── */
-.ws-root.ws-board .ws-tour {
+.ws-root:is(.ws-board, .ws-session) .ws-tour {
   --ws-tour-mask: rgba(6, 12, 9, 0.72);
   --ws-tour-ring: rgba(216, 180, 102, 0.85);
   --ws-tour-glow: rgba(216, 180, 102, 0.25);
 }
 
-.ws-root.ws-board .ws-tour-card,
-.ws-root.ws-board .pro-skill-slash-popover {
+.ws-root:is(.ws-board, .ws-session) .ws-tour-card,
+.ws-root:is(.ws-board, .ws-session) .pro-skill-slash-popover {
   background:
     linear-gradient(145deg, rgba(255, 253, 248, 0.16) 0%, rgba(26, 52, 39, 0.24) 100%),
     rgba(20, 39, 30, 0.9);
@@ -764,44 +768,44 @@
     0 24px 54px -16px rgba(4, 10, 7, 0.8);
 }
 
-.ws-root.ws-board .ws-tour-progress > span {
+.ws-root:is(.ws-board, .ws-session) .ws-tour-progress > span {
   background: linear-gradient(90deg, #b89143, #e8ca82);
 }
 
-.ws-root.ws-board .ws-tour-title {
+.ws-root:is(.ws-board, .ws-session) .ws-tour-title {
   font-family: var(--font-gelasio), Georgia, serif;
   font-size: 16px;
 }
 
-.ws-root.ws-board .ws-avatar {
+.ws-root:is(.ws-board, .ws-session) .ws-avatar {
   background: linear-gradient(135deg, #e8ca82, #bc903c);
   color: #18110a;
 }
 
-.ws-root.ws-board .ws-account-mini[data-state='open'] {
+.ws-root:is(.ws-board, .ws-session) .ws-account-mini[data-state='open'] {
   box-shadow: 0 0 0 3px rgba(216, 180, 102, 0.25);
 }
 
-.ws-root.ws-board .ws-account-signin {
+.ws-root:is(.ws-board, .ws-session) .ws-account-signin {
   box-shadow: 0 4px 12px -4px rgba(216, 180, 102, 0.45);
 }
 
-.ws-root.ws-board .ws-mini-seg-on {
+.ws-root:is(.ws-board, .ws-session) .ws-mini-seg-on {
   color: var(--ws-accent);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .ws-root.ws-board .ws-composer,
-  .ws-root.ws-board .ws-course-card-thumb,
-  .ws-root.ws-board .ws-folder-tile-frame,
-  .ws-root.ws-board .ws-page-search,
-  .ws-root.ws-board .ws-page-btn:not(.ws-page-btn-primary),
-  .ws-root.ws-board .ws-account-summary,
-  .ws-root.ws-board .ws-kb-search,
-  .ws-root.ws-board .ws-kb-usage,
-  .ws-root.ws-board .ws-kb-panel,
-  .ws-root.ws-board .ws-page-empty,
-  .ws-root.ws-board .ws-starter-chip {
+  .ws-root:is(.ws-board, .ws-session) .ws-composer,
+  .ws-root:is(.ws-board, .ws-session) .ws-course-card-thumb,
+  .ws-root:is(.ws-board, .ws-session) .ws-folder-tile-frame,
+  .ws-root:is(.ws-board, .ws-session) .ws-page-search,
+  .ws-root:is(.ws-board, .ws-session) .ws-page-btn:not(.ws-page-btn-primary),
+  .ws-root:is(.ws-board, .ws-session) .ws-account-summary,
+  .ws-root:is(.ws-board, .ws-session) .ws-kb-search,
+  .ws-root:is(.ws-board, .ws-session) .ws-kb-usage,
+  .ws-root:is(.ws-board, .ws-session) .ws-kb-panel,
+  .ws-root:is(.ws-board, .ws-session) .ws-page-empty,
+  .ws-root:is(.ws-board, .ws-session) .ws-starter-chip {
     background: #1a362b;
   }
 }

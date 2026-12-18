@@ -68,6 +68,8 @@ import '../workspace-shell.css';
 // The green-board theme for the home, course-library and knowledge-base views.
 // After workspace-shell.css on purpose: it wins same-specificity rules by order.
 import '../workspace-board.css';
+// After the board: the chat and classroom panes on the same chalkboard.
+import '../workspace-session.css';
 import { ChalkboardLedge } from './ChalkFilters';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { useHomeDiscovery, type HomeDiscoveryState } from '@/lib/hooks/use-home-discovery';
@@ -2012,6 +2014,9 @@ function WorkspaceShellController({ initialPanes }: { readonly initialPanes: Wor
   // dark variant; a chat or a classroom takes the class off again.
   const boardTheme =
     render.home || render.view === WORKSPACE_COURSES_VIEW || render.view === WORKSPACE_LIBRARY_VIEW;
+  // A chat or a classroom keeps the chalkboard's colours and walnut rail
+  // (workspace-session.css) without the home board's frame and ledge.
+  const sessionTheme = !boardTheme && (chatOpen || classroomOpen);
 
   return (
     <div
@@ -2028,7 +2033,7 @@ function WorkspaceShellController({ initialPanes }: { readonly initialPanes: Wor
       data-ws-pane-steady={paneSteady || undefined}
       // A column, so the phone's bar (`md:hidden`) sits over the panes; the panes
       // keep their own row underneath, exactly as before on wider screens.
-      className={`ws-root relative flex h-[100dvh] w-full flex-col overflow-hidden${boardTheme ? ' dark ws-board' : ''}`}
+      className={`ws-root relative flex h-[100dvh] w-full flex-col overflow-hidden${boardTheme ? ' dark ws-board' : sessionTheme ? ' dark ws-session' : ''}`}
       // The default only — the persisted width is applied to this same
       // variable in a layout effect, so server and client markup agree.
       style={
