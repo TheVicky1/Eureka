@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CLASSROOM_SEATS, type ClassroomSeat } from '../../lib/content';
+import { APP_HREF } from '../../lib/routes';
 
 type SeatId = ClassroomSeat['id'];
 
@@ -271,7 +272,7 @@ export function InteractiveShowcase() {
               </div>
 
               <Link
-                href="/learn"
+                href={APP_HREF}
                 className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#F7EFDF] underline decoration-[#B99A5D] underline-offset-4 transition hover:text-[#B99A5D]"
               >
                 Take your seat

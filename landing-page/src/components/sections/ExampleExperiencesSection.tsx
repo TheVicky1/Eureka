@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { EXAMPLE_TOPICS, type ExampleTopic } from '../../lib/content';
 import { ChalkSubjectDiagram } from '../decorative/ChalkIllustrations';
+import { APP_HREF } from '../../lib/routes';
 
 const VOLUME_FINISHES: Record<
   ExampleTopic['id'],
@@ -70,7 +71,7 @@ export function ExampleExperiencesSection() {
             </p>
           </div>
           <Link
-            href="/learn"
+            href={APP_HREF}
             className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#1C3026] underline decoration-[#B99A5D] underline-offset-4 transition hover:text-[#304536]"
           >
             Start with your own notes
@@ -108,7 +109,7 @@ export function ExampleExperiencesSection() {
                   </div>
 
                   <Link
-                    href="/learn"
+                    href={APP_HREF}
                     className="mt-5 inline-flex items-center gap-1.5 border-t border-[#F7EFDF]/14 pt-3 text-xs font-semibold text-[#B99A5D] transition hover:text-[#F7EFDF]"
                   >
                     Open volume in Eureka
