@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { APP_HREF } from '../../lib/routes';
 
 export function FinalCtaSection() {
   return (
@@ -36,7 +37,7 @@ export function FinalCtaSection() {
             </p>
 
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-              <Link href="/learn" className="lp-btn-ivory">
+              <Link href={APP_HREF} className="lp-btn-ivory">
                 Create Your Classroom
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
