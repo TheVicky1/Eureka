@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { APP_HREF } from '../../lib/routes';
 
 export function Footer() {
   return (
@@ -21,7 +22,7 @@ export function Footer() {
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-[#F7EFDF]/80">
               <li>
-                <Link href="/learn" className="transition hover:text-[#F7EFDF]">
+                <Link href={APP_HREF} className="transition hover:text-[#F7EFDF]">
                   Enter Classroom
                 </Link>
               </li>

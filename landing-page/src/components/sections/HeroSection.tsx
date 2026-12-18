@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { ChalkUnderline } from '../decorative/ChalkIllustrations';
+import { APP_HREF } from '../../lib/routes';
 
 export function HeroSection() {
   return (
@@ -42,7 +43,7 @@ export function HeroSection() {
               </p>
 
               <div className="mt-5 flex items-center justify-center">
-                <Link href="/learn" className="lp-btn-ivory">
+                <Link href={APP_HREF} className="lp-btn-ivory">
                   Enter Classroom
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -84,7 +85,7 @@ export function HeroSection() {
                 </p>
 
                 <div className="mt-7 flex items-center justify-center">
-                  <Link href="/learn" className="lp-btn-ivory w-full sm:w-auto">
+                  <Link href={APP_HREF} className="lp-btn-ivory w-full sm:w-auto">
                     Enter Classroom
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>

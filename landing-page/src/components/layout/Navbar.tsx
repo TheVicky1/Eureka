@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../../lib/content';
+import { APP_HREF } from '../../lib/routes';
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -35,7 +36,7 @@ export function Navbar() {
         {/* Right: Primary entry into Eureka */}
         <div className="flex items-center gap-3">
           <Link
-            href="/learn"
+            href={APP_HREF}
             className="hidden min-h-[42px] items-center gap-2 rounded-[6px] border border-[#F7EFDF]/85 bg-[#F2E8D5] px-4 py-2 text-sm font-semibold text-[#122219] transition hover:bg-[#F7EFDF] sm:inline-flex"
           >
             Enter Classroom
@@ -73,7 +74,7 @@ export function Navbar() {
               </a>
             ))}
             <Link
-              href="/learn"
+              href={APP_HREF}
               onClick={() => setMobileOpen(false)}
               className="lp-btn-ivory mt-3 w-full"
             >

@@ -48,8 +48,10 @@ describe('TimelessClassroomLanding', () => {
     expect(text).toContain('Released under the MIT License');
     expect(text).not.toContain('OpenMAIC');
 
-    const learnLinks = host.querySelectorAll('a[href="/learn"]');
-    expect(learnLinks.length).toBeGreaterThanOrEqual(4);
+    // Every call to action enters the app at `/`; `/learn` does not exist.
+    expect(host.querySelectorAll('a[href="/learn"]')).toHaveLength(0);
+    const appLinks = host.querySelectorAll('a[href="/"]');
+    expect(appLinks.length).toBeGreaterThanOrEqual(4);
 
     await act(async () => {
       root.unmount();
